@@ -1,6 +1,6 @@
 # FirstPost — demo video script (AI voice-over + English subtitles)
 
-**Hard limit:** under 3:00 (hackathon rule). **Target runtime:** 2:40–2:45.
+**Hard limit:** under 3:00 (hackathon rule). **Target runtime:** 2:40–2:46.
 **Format:** screen recording of the live production app (https://firstpost.amplify.app) + AI voice-over (English) + burned-in English subtitles (an `.srt` is provided at the end).
 **One-line story:** “Your saved tutorials are not a plan. This is Day 1.”
 
@@ -30,21 +30,21 @@
 | Scene | Time | Screen (what to show / do) | Voice-over (TTS text) | Subtitles (cues) |
 |---|---|---|---|---|
 | **1 · Hook** | 0:00–0:12 | Home page, top of page. Slow scroll from the headline “Your saved tutorials are not a plan. This is Day 1.” to the two buttons. Cursor rests near **See a sample project**. | “I saved forty tutorials about starting a channel, and published zero posts. FirstPost is built for that gap.” | 1–3 |
-| **2 · Pick a lane** | 0:12–0:34 | Click **Start my Day 1**. Answer Q1 (“45–60 minutes”), Q2 (“Yes, on camera”), let the label **“Question 3 of 7”** be visible for ~1 s, then fast-click the remaining options (editing app / short video / paid gigs / yes / yes). On the optional last step (“Last step (optional)”) type `cutting jump cuts on my phone`, click **See my lane →**. On the result page, slow-scroll through **Why this fits**, **What it will really take**, **Minimal tool stack**. Pause on **Start with Editing explainers**. | “Seven plain-language questions match you with one of four lanes: editing explainers, long-form articles, AI comic shorts, or a virtual persona. You see the honest trade-offs before you commit.” | 4–6 |
+| **2 · Pick a lane** | 0:12–0:34 | Click **Start my Day 1**. Answer Q1 (“45–60 minutes”), Q2 (“Yes, on camera”), let the label **“Question 3 of 7”** be visible for ~1 s, then fast-click the remaining options (editing app / short video / paid gigs / yes / yes). On the optional last step (“Last step (optional)”) type `cutting jump cuts on my phone`, click **See my lane →**. On the result page, slow-scroll through **Why this fits**, **What it will really take**, **Minimal tool stack**. Pause on **Start with Editing explainers**. *(Optional cut: instead answer phone / “Promote my own shop or service” / “More customers for my local shop” to show the fifth lane and the industry select on the last step.)* | “Seven plain-language questions match you with one of five lanes: editing explainers, long-form articles, AI comic shorts, a virtual persona, or promoting your own local shop. You see the honest trade-offs before you commit.” | 4–6 |
 | **3 · 7 days + runway** | 0:34–0:56 | Click **Start with Editing explainers** → plan page. Tick the first step of Day 1 (counter `0 of 21` → `1 of 21`). Edit the positioning sentence by typing a few words. Scroll down to **10-post runway**; type a title for post 1; click **Mark published** (`0 of 10` → `1 of 10`). | “You get a seven-day plan: one thirty-to-sixty-minute task a day, with a done-when check and three gates. A ten-post runway keeps you going until ten posts are out, before you judge the format.” | 7–10 |
 | **4 · Saved shelf** | 0:56–1:18 | Open **Saved shelf**. Click **Try 3 examples**, then **Sort into my week (3)** → the summary flicks from `0 saved` to `3 saved — 0 turned into actions, 3 still waiting.` Tick the first item’s checkbox → `1 turned into actions`. Scroll to the coverage bars and **“Not on your shelf yet”** chips. | “Your saved shelf turns bookmarks into actions. Paste what you saved. FirstPost sorts each item into a lane and a plan day, gives it one next action, and shows what your shelf is missing.” | 11–13 |
 | **5 · First pack + copy check** | 1:18–1:48 | Open **First pack**. Slow-scroll the anchor, topic card, three titles. Stop at **Script & shot list**: point at the timer bar (`Total 33.0s …` and the hook tag “The hook is over 3 seconds — tighten line 1.”). Click the first script line and shorten it to **“Cutting jump cuts? Watch this.”** → the timer updates and the hook tag turns green; the **Copy check** block flips from **1 to check** to **All clear**. Scroll to **Cover copy** and **Publish checklist**, tick one box. | “The first content pack gives you a topic card, three titles, a script with a timing budget, a shot list, cover copy, and a publish checklist. A rule-based copy check flags template phrases, long sentences and promise words. No model writes this — the structure does.” | 14–17 |
 | **6 · Agent handoff** | 1:48–2:04 | Scroll to **Hand off to your agent**. Click **Preview the brief** (the Markdown preview opens; highlight the “Rules for you” lines “Do not invent facts…” and “Do not publish…”) then point at **Copy agent brief** and **Download data (.json)**. Optional cut: show `README.md` → “Built with the AWS Amplify skill”. | “When you're ready to produce, hand a Markdown brief and storyboard JSON to your own AI agent. The brief says clearly: do not invent facts, do not publish for me.” | 18–20 |
-| **7 · Review** | 2:04–2:22 | Open **Review**. Fill the form: name “Post #1 — Hide jump cuts”, views `100`, likes `6`, saves `8`, comments `1`, new followers `0`, completion `30`, click **Save & diagnose**. The card shows the diagnosis “Saves outnumber likes…” and the next variable **Next-episode tease**; the bar chart draws one bar with the median line; the history list shows entry #1. | “After you publish, log the real numbers. FirstPost compares them with your own median, names the likely bottleneck, and asks you to change one thing next time.” | 21–23 |
-| **8 · Close / end card** | 2:22–2:42 | Quick cut to **How it works** (About) for ~1.5 s — highlight “no account, no server, no AI API” and the sources list — then cut to a clean end card: FirstPost logo + **firstpost.amplify.app** + “Built with the aws-amplify skill · AWS Amplify Gen 3 · Basic plan · $0/month” + “No login · No server · No AI API · MIT”. Hold 2 s on black. | “No login, no server, no AI API. Your data stays in your browser. Built and deployed with the AWS Amplify skill on Amplify Gen 3, free tier — zero dollars a month. Start your Day One at firstpost dot amplify dot app.” | 24–27 |
+| **7 · Review** | 2:04–2:20 | Open **Review**. Fill the form: name “Post #1 — Hide jump cuts”, views `100`, likes `6`, saves `8`, comments `1`, new followers `0`, completion `30`, click **Save & diagnose**. The card shows the diagnosis “Saves outnumber likes…” and the next variable **Next-episode tease**; the bar chart draws one bar with the median line; the history list shows entry #1. *(Local-business projects also show two extra fields — group-buy redemptions and in-store visits.)* | “After you publish, log the real numbers. FirstPost compares them with your own median, names the likely bottleneck, and asks you to change one thing next time.” | 21–23 |
+| **8 · Close / end card** | 2:20–2:46 | Quick cut to **How it works** (About) for ~1.5 s — highlight “no account needed, no AI API” and the sources list — then cut to a clean end card: FirstPost logo + **firstpost.amplify.app** + “Built with the aws-amplify skill · AWS Amplify Gen 3 · Basic plan · $0/month” + “Local-first · optional sync · MIT”. Hold 2 s on black. | “No login needed. No AI API. Your work stays in your browser — sign in only if you want to sync it across devices. Built and deployed with the AWS Amplify skill on Amplify Gen 3, free tier — zero dollars a month. Start your Day One at firstpost dot amplify dot app.” | 24–28 |
 
-**Total voice-over:** about 257 words → ≈ 1:45–1:50 at the stated pace; the remaining time is visual breathing room. Total runtime stays at 2:40–2:45, comfortably under the 3:00 limit.
+**Total voice-over:** about 266 words → ≈ 1:50 at the stated pace; the remaining time is visual breathing room. Total runtime stays at 2:40–2:46, comfortably under the 3:00 limit.
 
 ## Full narration (paste into the TTS tool as eight paragraphs)
 
 > I saved forty tutorials about starting a channel, and published zero posts. FirstPost is built for that gap.
 >
-> Seven plain-language questions match you with one of four lanes: editing explainers, long-form articles, AI comic shorts, or a virtual persona. You see the honest trade-offs before you commit.
+> Seven plain-language questions match you with one of five lanes: editing explainers, long-form articles, AI comic shorts, a virtual persona, or promoting your own local shop. You see the honest trade-offs before you commit.
 >
 > You get a seven-day plan: one thirty-to-sixty-minute task a day, with a done-when check and three gates. A ten-post runway keeps you going until ten posts are out, before you judge the format.
 >
@@ -56,7 +56,7 @@
 >
 > After you publish, log the real numbers. FirstPost compares them with your own median, names the likely bottleneck, and asks you to change one thing next time.
 >
-> No login, no server, no AI API. Your data stays in your browser. Built and deployed with the AWS Amplify skill on Amplify Gen Three, free tier — zero dollars a month. Start your Day One at firstpost dot amplify dot app.
+> No login needed. No AI API. Your work stays in your browser — sign in only if you want to sync it across devices. Built and deployed with the AWS Amplify skill on Amplify Gen Three, free tier — zero dollars a month. Start your Day One at firstpost dot amplify dot app.
 
 ## Subtitles — `.srt` (ready to burn in or upload)
 
@@ -75,14 +75,14 @@ FirstPost is built for that gap.
 
 4
 00:00:12,500 --> 00:00:17,000
-Seven plain-language questions match you with one of four lanes:
+Seven plain-language questions match you with one of five lanes:
 
 5
-00:00:17,000 --> 00:00:21,500
-editing explainers, long-form articles, AI comic shorts, or a virtual persona.
+00:00:17,000 --> 00:00:22,000
+editing explainers, long-form articles, AI comic shorts, a virtual persona, or your local shop.
 
 6
-00:00:21,500 --> 00:00:25,800
+00:00:22,000 --> 00:00:26,000
 You see the honest trade-offs before you commit.
 
 7
@@ -154,21 +154,31 @@ FirstPost compares them with your own median, names the likely bottleneck,
 and asks you to change one thing next time.
 
 24
-00:02:22,300 --> 00:02:25,800
-No login, no server, no AI API. Your data stays in your browser.
+00:02:20,500 --> 00:02:24,500
+No login needed. No AI API. Your work stays in your browser —
 
 25
-00:02:25,800 --> 00:02:31,800
-Built and deployed with the AWS Amplify skill on Amplify Gen 3, free tier —
+00:02:24,500 --> 00:02:28,800
+sign in only if you want to sync it across devices.
 
 26
-00:02:31,800 --> 00:02:34,000
-zero dollars a month.
+00:02:28,800 --> 00:02:34,000
+Built and deployed with the AWS Amplify skill on Amplify Gen 3, free tier —
 
 27
-00:02:34,000 --> 00:02:39,500
+00:02:34,000 --> 00:02:36,000
+zero dollars a month.
+
+28
+00:02:36,000 --> 00:02:41,000
 Start your Day One at firstpost.amplify.app.
 ```
+
+## Optional inserts (only if you swap something out — hard limit stays 3:00)
+
+- **Playbooks + Pricing (about 10 s):** open `/#/playbooks` — the badge reads “Live from AWS Amplify backend”; click **Local business promo**, then **Restaurant & café**. Cut to `/#/pricing` — three cards (Free, Creator ¥29/$6, Local Business ¥59/$12) with the “Free while in early access” banner. Swap this in for Scene 6 (Agent handoff) if you prefer showing the backend and business model over the agent export.
+- **Share link (about 8 s):** on the plan page, scroll to **Cloud sync & sharing**; show “Signed in as …”, the read-only link, and the shared view (`/#/s/…`) with its disabled checkboxes. Best swapped in for part of Scene 3.
+- Whenever you add an insert, remove roughly the same number of seconds of held shots so the exported file stays under 3:00.
 
 ## Post-production checklist
 

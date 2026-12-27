@@ -1,10 +1,10 @@
 # FirstPost: turning forty saved tutorials into Day 1
 
-*How I built a zero-cost creator launchpad with the AWS Amplify skill — and why I left the LLM out of it.*
+*How I built a zero-cost creator launchpad — later extended with an Amplify Gen 3 backend, a local-business lane and a pricing page — with the AWS Amplify skill, and why I left the LLM out of it.*
 
 **Live app:** https://firstpost.amplify.app · **Repo:** https://github.com/Alpha0070000/firstpost · **Category:** `#commercial-potential`
 
-> Draft for the AWS Amplify Your Ideas Builder Center article. Target: 500+ words; this draft is about 2,000 words. Re-verify on submission day: live URLs, pricing-page figures and deployment IDs.
+> Draft for the AWS Amplify Your Ideas Builder Center article. Target: 500+ words; this draft is about 3,000 words. Re-verify on submission day: live URLs, pricing-page figures and deployment IDs.
 
 ---
 
@@ -22,7 +22,7 @@ That is the gap FirstPost is built for.
 
 FirstPost is a small workbench for someone who wants to start posting but hasn't. It walks through one loop:
 
-1. **Pick a lane.** Seven plain-language questions — how much time you really have, whether you'll appear on camera, what tools you already own, what you want to make first — match you to one of four lanes: editing explainers, WeChat-style long articles, AI comic shorts, or virtual persona picks. Two lanes get a full guide; two start light. You see the reasons for the match, the trade-offs you are signing up for, and the minimum tool stack. No sign-up.
+1. **Pick a lane.** Seven plain-language questions — how much time you really have, whether you'll appear on camera, what tools you already own, what you want to make first — match you to one of five lanes: editing explainers, WeChat-style long articles, AI comic shorts, virtual persona picks, or **local business promo** for shop owners who want neighbours to walk in. Three lanes get a full guide; two start light. You see the reasons for the match, the trade-offs you are signing up for, and the minimum tool stack. No sign-up.
 2. **Follow a 7-day plan.** One task a day, 30–60 minutes, each with a "done when" check and three gates: positioning is clear before you script; the script is timed before you open the editor; the outline is done before you write. A **10-post runway** sits under the plan: write a working title, mark each post published, and get to ten before you decide whether the format works.
 3. **Turn saved items into steps.** Paste the tutorials you saved — one per line. Keyword rules sort every item into a lane and a plan day, give it one next action, count how many you have actually turned into actions, and show which parts of your week have no saved reference yet. The plan's "Today" card surfaces the saved items that fit today's step.
 4. **Build the first content pack.** A consistency anchor, a topic card (one main idea, two backups), three title angles, a line-by-line script with a voice-first timing budget, a shot list, cover copy, and a publish checklist. Edit anything; the timer updates as you type. Chinese is paced at about 4.5 characters per second, English at about 2.3 words per second. The hook gets a warning if it runs past three seconds, and a marker shows each 15-second boundary where the picture should change.
@@ -30,7 +30,12 @@ FirstPost is a small workbench for someone who wants to start posting but hasn't
 6. **Hand off to your own agent.** FirstPost exports a plain-Markdown brief and a `storyboard.json` (or outline JSON) that you can hand to your own AI coding agent to prepare the production work. The brief carries guardrails: don't invent facts, don't publish for me, label AI-generated content, keep the structure.
 7. **Review what the numbers say.** Log a published post's views, likes, saves, comments, new followers and optional completion rate. FirstPost compares it with the median of your own earlier posts, names the likely bottleneck with a rule-based reading, and suggests the single variable to change next time. A small bar chart shows views per post against your own median; the history list works as the table view.
 
-The four sample projects — one per lane, in English and Chinese — are synthetic, clearly labelled, and reset in one click. Nothing asks you to log in.
+Two more pieces complete the loop, and both are optional:
+
+8. **Playbook library.** Sixteen versioned playbook cards — one per lane in English and Chinese, plus four industry variants for local businesses (restaurant, beauty, retail, repair) — are stored in a table on the AWS Amplify Gen 3 backend and fetched by the page with the publishable key. If the backend is unreachable, the page falls back to a bundled copy of the same cards and says so. No account is needed to read them.
+9. **Cloud sync and a read-only share link.** Sign in with email and password to keep your project in your own row on the backend and pick it up on another device; sign out and everything still works from `localStorage`. When you want to show someone, you can switch on a read-only share link (`/#/s/<slug>`) that carries only your plan and first pack — never your shelf, reviews or runway — and switch it off again to kill the old link.
+
+The five sample projects — one per lane, in English and Chinese — are synthetic, clearly labelled, and reset in one click. Nothing asks you to log in to try them.
 
 ## The aha moment: the missing piece wasn't another generator
 
@@ -62,9 +67,19 @@ The evidence is in the repository: `BUILD_LOG.md` records every milestone with t
 
 FirstPost is inside the Amplify Basic plan, which is **$0/month**. As of December 27, 2026, the Amplify pricing page lists these Basic allowances: 25 apps with two environments each, 5 vCPU-hours and 400 GB-hours of build and hosting compute, 100 GB of data transfer and 1 million requests per month, plus AWS WAF and Shield Standard. The page states that Amplify never bills you on Basic; when an allowance is used up, the resource pauses until the next month rather than charging you.
 
-In practice: six static deployments in total (five to preview, one to production), each building in two to four seconds; a bundle of about 136 kB gzipped; no backend, no database, no custom domain, no environment variables or secrets. The monthly bill is **$0.00** and there is nothing running that could surprise me.
+The same Basic plan also includes **100 BCU-hours and 1 GB-month of storage per backend**. In practice: seven preview deployments and one production deployment so far, each building in a few seconds; one backend in preview holding sixteen playbook rows and a handful of test rows, with monthly backend usage still reading `0.0` BCU-hours when checked; no custom domain, no environment variables holding secrets, no paid add-ons. The expected monthly bill is **$0.00**. One free-plan behaviour is worth knowing: a backend unused for seven days is paused (data is kept) and can be woken with `aws amplifygen3 backend resume`; the static app keeps working without it.
 
-That is also why the first version deliberately has no backend. The conditional second stage — optional cross-device sync on Amplify Gen 3's managed Postgres with row-level security — was pre-approved only for a fixed two-day window *after* the static version was live on production, with a $0 cost ceiling and no anonymous write access. If it does not earn its place, the static app ships as is.
+### The backend, in three tables
+
+The first version was static on purpose: it went live first, at zero cost, with nothing that could break. The backend came second, built the same way — with the `aws-amplify` skill — and only because the static app could ship without it.
+
+It is Amplify Gen 3's managed PostgreSQL 17 with email/password sign-in, row-level security and a PostgREST-style Data API behind one endpoint. The browser holds only the publishable key; nothing that bypasses RLS is ever shipped to the client. Three tables do the work:
+
+- **`playbooks`** — public, read-only content rows. The schema and sixteen seeded cards are applied by migrations; `anon` and signed-in users can select active rows, and no client role has write access.
+- **`projects`** — one row per signed-in user (a composite unique key on owner and slot), readable and writable only by that owner through RLS policies.
+- **`shares`** — read-only snapshots. Anyone may select a row while it is not revoked, but `anon` is granted only the columns a share needs (not `owner_id`), and only the owner can insert, update or revoke.
+
+A second AI agent (Codex) drafted the migration SQL from a fixed spec; I checked every policy and grant against the skill's references before applying it. Its catch that the projects upsert must target the composite unique key was right and went in. A seventeen-check isolation script then signed up two throwaway users, proved that B cannot read or write A's rows, that anonymous callers cannot write anything, that a share is readable while it is on and invisible to anonymous readers once revoked — and deleted its own rows and users afterwards. `aws amplifygen3 db lint --env preview --level error` returned zero findings, and every table has row-level security on.
 
 ## Lessons learned — and what I'd do differently
 
@@ -74,6 +89,8 @@ That is also why the first version deliberately has no backend. The conditional 
 - **Let tests hold content promises.** The first draft of the sample article was titled "a 5-point checklist" and had three points. Tests now check that every plan day fits the advertised 30–60 minutes, that the sample article's title count matches its sections, and that timing and reading minutes are computed rather than typed. I'd write those checks before the content, not after.
 - **Ask a second model to review the copy.** An independent review caught a subject–verb slip, a literal translation of a Chinese idiom, and three places where the English text still carried Chinese units. I checked every suggestion against the code before taking it — and rejected the ones that did not fit.
 - **Count what the interface counts.** The wizard shows seven questions and then one optional last step; the progress label now says "Question 1 of 7" and "Last step (optional)", so nothing claims a number the page doesn't show.
+- **Let the skill's lint run for real.** The first backend deploy printed that the security lint had not run because this machine had no verified PostgreSQL client — the CLI even named the fix. Starting Docker so the lint could use the backend image turned that into a real zero-finding result instead of assuming the policies were fine.
+- **Rows are not the only boundary.** For the public share table, row-level security alone would have let anonymous readers request `owner_id`. The fix was a column-level grant: anonymous readers can see the slug, snapshot, revocation flag and timestamp, and nothing else.
 
 ## A tip and a resource for AWS builders
 
@@ -82,9 +99,24 @@ The `aws-amplify` skill is worth installing even if you think you know the CLI. 
 1. Install it through the Agent Toolkit and check what it found: `aws agent-toolkit add-skill --skill-name aws-amplify --region us-east-1`, then `aws agent-toolkit list-installed-skills --region us-east-1`. The Agent Toolkit commands currently require `us-east-1`, even when your app lives in another region — and the toolkit will leave an existing manually installed copy alone. The skill's reference files (`getting-started`, `deployment-deploy`, `core-routes`, and `what-not-to-do`) are short and answered most of my questions before I ran a command.
 2. Let the skill's confirmations be confirmations. The first production deploy is a decision, not a step to rush past.
 
-## What's next
+## The commercial story: who pays, and why it anchors to one customer
 
-FirstPost's commercial hypothesis is a simple freemium split: the local workbench stays free; a paid tier could add optional cloud sync, multi-project history and read-only share links; a team tier could share consistency anchors and review flows. Nothing about that is built or proven yet — it is a hypothesis, and the app says so. What is built is the first step: a new creator with forty saved tutorials can open a link, answer seven questions, and know exactly what to do today.
+FirstPost costs **$0** to run on the Amplify Basic plan, so every paid tier is margin rather than survival. The business model is a freemium split, shown on a Pricing page that says plainly that payments are not enabled and that everything in this build is free during early access:
 
-**Try it:** https://firstpost.amplify.app
+- **Free — ¥0.** One plan, all five synthetic sample projects, local storage in the browser, the copy check, the review page and the agent handoff. No account.
+- **Creator — ¥29/month ($6).** Cloud sync across devices, the full playbook library, and review history over time.
+- **Local Business — ¥59/month ($12).** Everything in Creator plus the local-business lane with every industry playbook, read-only share links for a plan and pack, and group-buy redemption and in-store visit tracking in the review page.
+
+The pricing anchor is not followers or views. It is **the value of one new customer**. For a noodle shop, a month of the Local Business tier costs less than the margin on a single additional walk-in; if one video brings one new regular, the month has paid for itself several times over. That is the number a shop owner can actually evaluate, and it is the reason the local-business lane exists at all: it turns the product from "a tool for people who want to be creators" into "a tool for any small business that needs to be found."
+
+Where do paying users come from? Two mechanisms already built into the product, not paid ads:
+
+1. **Share links.** Every Local Business plan can be published as a read-only link — the 7-day plan plus the first content pack. Shop owners send it to a partner, a designer, a friend, or a staff member; each shared link is a live, complete demonstration of the product with a "Start my own Day 1" button at the top. Acquisition is built into the artefact the customer already wants to share.
+2. **The playbook library.** Sixteen specific, usable playbooks — one per lane plus four local-business industries — are public, indexable content served from the backend. They are the reason a stranger searching for "how a noodle shop should film a 30-second video" can land on a page that is also a working product, and for the paid tiers they are the first asset a free user sees and wants more of.
+
+**These are assumptions, not results.** I have no user counts, conversion rates, churn numbers or revenue to show; this was built and launched in a single evening, and the market figures above are reasoning about the price anchor, not measured data. The market itself is large — every independent restaurant, salon, small shop and repair service is a potential local-business user, and every beginner posting their first video is a creator user — but large markets are cheap to claim. What is not an assumption is the cost side: the whole product, backend included, runs at **$0.00** on the Amplify free tier, and the pricing page does not ask for a card.
+
+What is built today is the first step: a new creator with forty saved tutorials — or a shop owner with a phone and a signature dish — can open a link, answer seven questions, and know exactly what to do today.
+
+**Try it:** https://firstpost.amplify.app · **Pricing:** https://firstpost.amplify.app/#/pricing · **Playbooks:** https://firstpost.amplify.app/#/playbooks
 **Code:** https://github.com/Alpha0070000/firstpost (MIT)

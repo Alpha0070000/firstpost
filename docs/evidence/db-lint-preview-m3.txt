@@ -1,0 +1,6 @@
+# 2026-12-27 23:36:21      aws amplifygen3 db lint --env preview --level error --fail-on error
+Pulling the local backend image...
+Verified the local backend image 1.2.1 (sha256:760a68b281f797d8b518916d68cfd2ca5e664f8bb1f0aa50ecfbd3a037a15f72)
+Warning: plpgsql_check extension not installed; skipping plpgsql function checks (catalog and security checks still run)
+(0 rows)
+EXIT=0

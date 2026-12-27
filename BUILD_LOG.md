@@ -131,4 +131,15 @@ The user reviewed the M2 change list and replied **“同意 deploy -e productio
 | Browser check (ego-browser, fresh profile — empty localStorage, EN default) | Home: nav `Home | Pick a lane | 7-day plan | Saved shelf | First pack | Review | How it works`, buttons “Start my Day 1” / “See a sample project”; sample project → “Synthetic sample project — editable, no real data:”, Today = Day 3, “6 of 21 steps done”, “~60 min”, runway “3 of 10 published”; Saved shelf “7 saved — 2 turned into actions, 5 still waiting.”; First pack “Synthetic sample:”, “Total 47.0s · target 45–60s”, “All clear”, “Copy pack (.md)”, “Download data (.json)”; Review “Save & diagnose”, latest diagnosis “Viewers left before the end…”, “median 180”; About title “How it works · FirstPost”, 8 source links; switched to 中文 → nav 首页 / 选赛道 / 7 天计划 / 收藏架 / 第一条材料包 / 复盘 / 方法与说明, title “FirstPost — 收藏夹不是行动计划。今天就是第 1 天。”; 390×844: home, pack, review, shelf and plan all `scrollWidth 390 = clientWidth 390` | Screenshots `docs/screenshots/prod-home-en.png`, `prod-plan-sample-en.png` |
 | Cost | Static hosting on Amplify Basic only; no backend, database, env vars, secrets, custom domain or Git connection | $0.00 expected |
 
-<!-- M2 entries appended below -->
+## M4 — Submission materials + wizard count fix (2026-12-28, UTC+8)
+
+| Item | Result |
+|---|---|
+| Wizard question count unified | The wizard renders **7 questions** and then one optional last step; the progress label now reads `Question 1 of 7` … `Question 7 of 7`, and the last screen reads `Last step (optional)` (zh: `第 1 题 / 共 7 题` … `最后一步（选填）`) with the bar at 100%. Copy already said “Answer 7 plain-language questions…”; `wizard.test.ts` now asserts `QUESTIONS` has length 7. Verified in ego-browser on the local build: 7 question screens + last step → result. |
+| Article draft | `docs/ARTICLE.md` — ~2,000 English words covering overview, the problem, what it does, the “aha” moment (the missing piece was not another generator), how it is built with the AWS Amplify skill, running costs ($0.00), lessons learned / what I’d do differently, a tip and resource for AWS builders, and what’s next. |
+| Demo video script | `docs/DEMO_VIDEO_SCRIPT.md` — 8 scenes, 0:00–2:42, AI voice-over text (≈257 words), recording pre-roll notes, TTS pronunciation list, post-production checklist, and a 27-cue `.srt` block. |
+| README final | `README.md` rewritten as the judge-facing document: live links, screenshot, the loop, four lanes, synthetic samples, design principles, $0 cost, skill proof + workflow, quality, repo map, submission assets, methodology, privacy. Relative links checked. |
+| Submission checklist | `docs/SUBMISSION_CHECKLIST.md` — every required item with status, links to paste into Builder Center, submission-day verification, owner per action, facts, contingency. |
+| Checks | oxlint clean · 91 tests · `tsc -b` strict + build OK (JS 416.25 kB / 136.09 kB gzip, CSS 25 kB) |
+
+<!-- M4 deploy entries appended below -->

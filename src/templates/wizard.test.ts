@@ -9,6 +9,7 @@ const persona: Answers = { time: 'medium', face: 'none', tools: 'ai', format: 's
 
 describe('wizard questions', () => {
   it('covers the seven scored questions with unique option values', () => {
+    expect(QUESTIONS).toHaveLength(7)
     expect(QUESTIONS.map((q) => q.id)).toEqual(['time', 'face', 'tools', 'format', 'goal', 'streak', 'refs'])
     for (const question of QUESTIONS) {
       const values = question.options.map((o) => o.value)

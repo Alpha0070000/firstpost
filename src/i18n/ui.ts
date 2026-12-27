@@ -35,6 +35,7 @@ const en = {
   },
   wizard: {
     progress: 'Question {n} of {total}',
+    finalStep: 'Last step (optional)',
     back: 'Back',
     topicStepTitle: 'One thing you know a little better than a total beginner',
     topicStepHelp: 'Optional. It only seeds your first draft — you can change anything later. You only need to be one step ahead to teach.',
@@ -371,6 +372,7 @@ const zh: Ui = {
   },
   wizard: {
     progress: '第 {n} 题 / 共 {total} 题',
+    finalStep: '最后一步（选填）',
     back: '上一题',
     topicStepTitle: '一件你比纯新手多懂一点点的事',
     topicStepHelp: '选填。它只用来生成第一份草稿，之后什么都能改。60 分能教 50 分。',

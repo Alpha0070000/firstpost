@@ -13,7 +13,7 @@ export function Wizard() {
   const [step, setStep] = useState(0)
   const [topicNote, setTopicNote] = useState('')
 
-  const totalSteps = QUESTIONS.length + 1
+  const totalSteps = QUESTIONS.length
 
   const startProject = (trackId: TrackId) => {
     if (state.mine && !window.confirm(ui.wizard.replaceWarning)) return
@@ -71,10 +71,10 @@ export function Wizard() {
   if (step === QUESTIONS.length) {
     return (
       <div className="wizard">
-        <div className="progress" role="progressbar" aria-valuemin={1} aria-valuemax={totalSteps} aria-valuenow={step + 1} aria-label={formatTemplate(ui.wizard.progress, { n: step + 1, total: totalSteps })}>
-          <span className="progress__bar" style={{ width: `${((step + 1) / totalSteps) * 100}%` }} />
+        <div className="progress" role="progressbar" aria-valuemin={1} aria-valuemax={totalSteps} aria-valuenow={totalSteps} aria-label={ui.wizard.finalStep}>
+          <span className="progress__bar" style={{ width: '100%' }} />
         </div>
-        <p className="kicker">{formatTemplate(ui.wizard.progress, { n: step + 1, total: totalSteps })}</p>
+        <p className="kicker">{ui.wizard.finalStep}</p>
         <h1 className="wizard__prompt">{ui.wizard.topicStepTitle}</h1>
         <p className="wizard__hint">{ui.wizard.topicStepHelp}</p>
         <label className="sr-only" htmlFor="topic-note">

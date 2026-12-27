@@ -1,0 +1,5 @@
+# 2026-12-27 22:14:05      aws agent-toolkit add-skill --skill-name aws-amplify --region us-east-1
+  Skipped aws-amplify at C:\Users\Alpha\.agents\skills\aws-amplify: directory was not installed by the AWS CLI.
+  Installed aws-amplify (v3) to Cursor ¡ª C:\Users\Alpha/.cursor/skills.
+  Installed aws-amplify (v3) to OpenClaw ¡ª C:\Users\Alpha/.openclaw/skills.
+EXIT=0

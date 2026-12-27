@@ -7,6 +7,7 @@ import { PLANS } from '../templates/plans'
 import { planProgress, stepKey } from '../engine/plan'
 import { buildExampleProject } from '../examples'
 import { sanitizeImportedProject } from '../engine/project'
+import { itemsForDay } from '../engine/shelf'
 import { formatTemplate } from '../i18n/ui'
 
 export function Plan() {
@@ -43,6 +44,7 @@ export function Plan() {
   const currentDay = progress.currentDayIndex >= 0 ? plan[progress.currentDayIndex] : null
   const currentStep = currentDay && progress.currentStepIndex >= 0 ? currentDay.steps[progress.currentStepIndex] : null
   const allDone = progress.currentDayIndex === -1
+  const shelfToday = currentDay ? itemsForDay(project.shelf ?? [], currentDay.day).filter((item) => !item.done) : []
 
   const handleExport = () => {
     const data = JSON.stringify(project, null, 2)
@@ -181,6 +183,19 @@ export function Plan() {
             <p className="today-card__step">
               <strong>{ui.plan.todayNextStep}</strong> {currentStep}
             </p>
+            {shelfToday.length > 0 && (
+              <div className="today-shelf">
+                <span className="field-label">{ui.plan.fromShelf}</span>
+                <ul className="plain-list">
+                  {shelfToday.slice(0, 3).map((item) => (
+                    <li key={item.id}>{item.title}</li>
+                  ))}
+                </ul>
+                <button type="button" className="btn btn--ghost btn--small" onClick={() => navigate('shelf')}>
+                  {ui.plan.openShelf} →
+                </button>
+              </div>
+            )}
             <div className="today-card__meta">
               <span className="tag">{formatTemplate(ui.plan.minutes, { min: currentDay.minutes })}</span>
               <button type="button" className="btn btn--primary btn--small" onClick={() => navigate('pack')}>

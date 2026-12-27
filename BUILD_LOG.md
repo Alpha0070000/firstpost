@@ -69,4 +69,34 @@ linter, review page, agent handoff export and the 10-post runway are deferred.
 - Example projects are editable and their edits persist per language+track in `localStorage` under `firstpost:v1`; “Reset example” restores the shipped copy. A visitor who loaded an older deployment keeps the older example until they reset — the M1 examples were re-verified after clearing the preview origin’s storage.
 - `docs/screenshots/m1-*-local.png` come from `vite preview` on the same production bundle; `m1-preview-*.png` come from the live Amplify preview URL.
 
+## M1.5 — Fixes + saved shelf → review → agent handoff → copy check (2026-12-28, UTC+8)
+
+User direction: fix Day 5 duration and a Chinese-nav typo first, then add features in the
+order saved shelf → review → agent handoff → copy check; M2 polish and the production
+checklist come after; production still needs a change list and the user's explicit yes.
+
+| Step | Detail | Check |
+|---|---|---|
+| Day 5 duration fix | Editing explainers Day 5 “Record and edit” changed from 75 to **60 minutes** (en + zh), so every plan day sits inside the advertised 30–60 minute range; the trade-off line now says “uses the full 60 minutes” / “会用满 60 分钟”. Test added: every plan day is 20–60 minutes. | `examples.test.ts` |
+| Chinese nav | Checked every nav label and code point: `首页 / 选赛道 / 7 天计划 / 第一条材料包 / 方法与说明` were already correct; asked the user which label they meant (no reply yet). No nav text was changed except adding the two new routes: `收藏架` and `复盘`. | manual + snapshot |
+| Saved shelf (`#/shelf`) | `src/engine/shelf.ts`: 10 lanes, deterministic bilingual keyword rules (first match wins), paste parser (`title \| note \| link`, URL pulled out anywhere, max 100 lines), one next action + plan day per item, stats (saved / turned into actions / still waiting), lane coverage bars, gap check per track. Plan's Today card lists waiting shelf items for that day. Each example ships with 5–7 seeded items. | `shelf.test.ts` (12 tests); browser QA |
+| Review (`#/review`) | `src/engine/review.ts`: rule-based diagnosis tree (small-sample / hook / packaging / value / reference / identity / questions / steady), baseline = median views of earlier posts, suggested variable, summary (count, median views, median engagement). UI: log form with validation, latest diagnosis card with editable “change only one thing”, views-per-post bar chart with median reference line (single series, text-token labels, `role="img"` + aria label, hover titles; history list doubles as the table view), history with per-entry variable. Each example ships with 2–3 logged posts. | `review.test.ts` (18 tests); browser QA |
+| Agent handoff | `src/engine/handoff.ts`: `buildHandoffBrief` (Markdown with rules, positioning, anchor, topic, titles, timed script + shots or outline, cover, checklist) and `buildStoryboardJson` (`firstpost.handoff.v1`). Pack page block: copy brief, download `.md`, download `.json`, `<details>` preview. Guardrails tell the agent not to invent facts, not to publish, to label AI content and keep the structure. | `handoff.test.ts` (6 tests); browser QA |
+| Copy check (linter) | `src/engine/linter.ts`: template clichés (en/zh lists), promise words, over-long sentences (zh > 30 / en > 16), ≥3 filler words in a line, hook > 3 s, missing call to action (video only). Structured notes localized in the UI; live in the Pack page. | `linter.test.ts` (11 tests); both finished editing examples produce zero notes |
+| Data & compatibility | `Project` gains `shelf[]` and `reviews[]`; `newMineProject` defaults both to `[]`; `sanitizeImportedProject` sanitises both, so projects saved by the M1 build still load (missing arrays become empty). | `pack.test.ts`, `examples.test.ts` |
+| Totals | lint clean, `tsc -b` strict clean, build OK (JS 413 kB / 135 kB gzip, CSS 24 kB) | **8 test files, 88 tests passed** |
+
+### Browser QA (ego-browser, local production build via `vite preview`)
+
+- EN nav: `Home | Pick a lane | 7-day plan | Saved shelf | First pack | Review | How it works`.
+- Example editing plan: Day 5 shows **~60 min**.
+- Example shelf: “You saved 7 items. 2 have become actions; 5 are still waiting.”; pasted 3 more lines → “You saved 10 items. 2 have become actions; 8 are still waiting.”; toggling a checkbox updated the count (2 → 1).
+- Example review: latest card showed the Day-3 “hook” diagnosis, median 250, −44%; the chart showed 3 bars with the median line at 180. Logged a new post (250 / 30 / 5 / 1 / 6 / 45%) → notice “Logged.”, new history entry #4, diagnosis “A steady signal…”, “median 180 views · 39% above your median”, stats row 4 posts / median 215 / median engagement 12.6%.
+- Pack: “Copy check” showed the clean message for the example; editing line 1 to add a cliché + “guaranteed” produced 3 notes (cliché, promise, hook over 3 s); “Hand off to your agent” rendered the brief preview starting `# Agent brief — Editing explainers`.
+- 中文: nav `首页 | 选赛道 | 7 天计划 | 收藏架 | 第一条材料包 | 复盘 | 方法与说明`; 收藏架 summary “你收藏了 7 条，其中 2 条变成了行动，5 条还在等。”; 复盘 shows “你之前的内容：播放中位数 250 · 低于你的中位数 44%”.
+- 390×844 mobile: review and shelf pages both have `scrollWidth 390 = clientWidth 390` (no horizontal overflow).
+- Screenshots: `docs/screenshots/m2-*.png`.
+
+<!-- M1.5 deploy entries appended below -->
+
 <!-- M2 entries appended below -->

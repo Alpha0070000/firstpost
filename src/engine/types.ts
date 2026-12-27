@@ -78,6 +78,51 @@ export interface Pack {
   checklist: ChecklistItem[]
 }
 
+export type ShelfLane =
+  | 'positioning'
+  | 'benchmarks'
+  | 'topic'
+  | 'script'
+  | 'storyboard'
+  | 'making'
+  | 'packaging'
+  | 'publishing'
+  | 'review'
+  | 'mindset'
+
+export interface ShelfItem {
+  id: string
+  title: string
+  note: string
+  url: string
+  lane: ShelfLane
+  /** Plan day this kind of saving belongs to (1–7). */
+  day: number
+  /** True once the user has actually turned it into an action. */
+  done: boolean
+}
+
+export type VariableKey = 'hook' | 'packaging' | 'topic' | 'takeaway' | 'cta' | 'series' | 'length' | 'none'
+
+export interface ReviewMetrics {
+  views: number
+  likes: number
+  saves: number
+  comments: number
+  follows: number
+  /** Average completion in percent (0–100) when the platform shows it, otherwise null. */
+  completion: number | null
+}
+
+export interface ReviewEntry {
+  id: string
+  createdAt: string
+  label: string
+  metrics: ReviewMetrics
+  /** The single variable the user will change in the next post. */
+  nextVariable: VariableKey
+}
+
 export interface Project {
   id: string
   trackId: TrackId
@@ -88,6 +133,8 @@ export interface Project {
   positioning: string
   checks: Record<string, boolean>
   pack: Pack
+  shelf: ShelfItem[]
+  reviews: ReviewEntry[]
   isExample?: boolean
 }
 

@@ -7,14 +7,18 @@ import type { Route } from './state/router'
 import { Home } from './pages/Home'
 import { Wizard } from './pages/Wizard'
 import { Plan } from './pages/Plan'
+import { Shelf } from './pages/Shelf'
 import { Pack } from './pages/Pack'
+import { Review } from './pages/Review'
 import { About } from './pages/About'
 
 const NAV: { route: Route; href: string }[] = [
   { route: 'home', href: '#/' },
   { route: 'wizard', href: '#/wizard' },
   { route: 'plan', href: '#/plan' },
+  { route: 'shelf', href: '#/shelf' },
   { route: 'pack', href: '#/pack' },
+  { route: 'review', href: '#/review' },
   { route: 'about', href: '#/about' },
 ]
 
@@ -71,7 +75,9 @@ function Shell() {
         {route === 'home' && <Home />}
         {route === 'wizard' && <Wizard />}
         {route === 'plan' && <Plan />}
+        {route === 'shelf' && <Shelf />}
         {route === 'pack' && <Pack />}
+        {route === 'review' && <Review />}
         {route === 'about' && <About />}
       </main>
 

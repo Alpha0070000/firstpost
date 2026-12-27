@@ -1,7 +1,9 @@
-import type { Answers, BackupTopic, ChecklistItem, Locale, Pack, PackLine, Project, TrackId } from './types'
+import type { Answers, BackupTopic, ChecklistItem, Locale, Pack, PackLine, Project, ReviewEntry, ShelfItem, ShelfLane, TrackId, VariableKey } from './types'
 import { DEFAULT_ANSWERS, TRACK_ORDER, isVideoTrack } from './types'
 import { buildStarterPack } from './pack'
 import { TRACK_META } from '../templates/tracks'
+import { LANE_DAY, SHELF_LANES, classifySaved } from './shelf'
+import { VARIABLE_KEYS } from './review'
 
 export function newMineProject(trackId: TrackId, answers: Answers, topicNote: string, locale: Locale): Project {
   const meta = TRACK_META[trackId][locale]
@@ -16,6 +18,8 @@ export function newMineProject(trackId: TrackId, answers: Answers, topicNote: st
     positioning: meta.positioningStarter,
     checks: {},
     pack: buildStarterPack(trackId, topicNote, locale),
+    shelf: [],
+    reviews: [],
   }
 }
 
@@ -96,6 +100,37 @@ export function sanitizeImportedProject(raw: unknown, fallbackLocale: Locale): P
     }
   }
   const now = new Date().toISOString()
+  const shelf: ShelfItem[] = (Array.isArray(raw.shelf) ? raw.shelf : [])
+    .filter(isRecord)
+    .map((item, index) => {
+      const title = asString(item.title).slice(0, 200)
+      const note = asString(item.note).slice(0, 300)
+      const laneRaw = asString(item.lane) as ShelfLane
+      const lane = SHELF_LANES.includes(laneRaw) ? laneRaw : classifySaved(`${title} ${note}`).lane
+      const dayRaw = Number(item.day)
+      const day = Number.isInteger(dayRaw) && dayRaw >= 1 && dayRaw <= 7 ? dayRaw : LANE_DAY[lane]
+      return { id: asString(item.id, `s${index + 1}`), title, note, url: asString(item.url).slice(0, 500), lane, day, done: Boolean(item.done) }
+    })
+    .filter((item) => item.title.length > 0)
+  const reviews: ReviewEntry[] = (Array.isArray(raw.reviews) ? raw.reviews : [])
+    .filter(isRecord)
+    .map((item, index) => {
+      const m = isRecord(item.metrics) ? item.metrics : {}
+      const num = (value: unknown) => {
+        const n = Number(value)
+        return Number.isFinite(n) && n >= 0 ? Math.round(n * 10) / 10 : 0
+      }
+      const completionRaw = m.completion
+      const completion = completionRaw === null || completionRaw === undefined || completionRaw === '' ? null : Math.min(100, num(completionRaw))
+      const variableRaw = asString(item.nextVariable) as VariableKey
+      return {
+        id: asString(item.id, `r${index + 1}`),
+        createdAt: asString(item.createdAt, now),
+        label: asString(item.label, 'Post').slice(0, 120),
+        metrics: { views: num(m.views), likes: num(m.likes), saves: num(m.saves), comments: num(m.comments), follows: num(m.follows), completion },
+        nextVariable: VARIABLE_KEYS.includes(variableRaw) ? variableRaw : 'takeaway',
+      }
+    })
   return {
     id: asString(raw.id, `mine-${Date.now()}`),
     trackId: trackId as TrackId,
@@ -106,6 +141,8 @@ export function sanitizeImportedProject(raw: unknown, fallbackLocale: Locale): P
     positioning: asString(raw.positioning, meta.positioningStarter),
     checks,
     pack,
+    shelf,
+    reviews,
   }
 }
 

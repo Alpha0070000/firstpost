@@ -66,7 +66,7 @@ export const PLANS: Record<TrackId, Record<Locale, PlanDay[]>> = {
         day: 5,
         title: 'Record and edit',
         goal: 'A rough cut you are not embarrassed to post.',
-        minutes: 75,
+        minutes: 60,
         steps: [
           'Record the voice-over first, then fill in the screen shots — audio leads, visuals follow.',
           'Add captions; fix only the obvious stumbles.',
@@ -151,7 +151,7 @@ export const PLANS: Record<TrackId, Record<Locale, PlanDay[]>> = {
         day: 5,
         title: '录制与剪辑',
         goal: '一条你自己不觉得丢人的初剪。',
-        minutes: 75,
+        minutes: 60,
         steps: [
           '先录口播，再按台词补画面——声音在前，画面跟着走。',
           '加字幕；只修明显的卡壳。',

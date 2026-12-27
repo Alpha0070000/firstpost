@@ -1,5 +1,6 @@
-import type { Answers, Locale, Pack, Project, TrackId } from '../engine/types'
+import type { Answers, Locale, Pack, Project, ReviewMetrics, ShelfLane, TrackId, VariableKey } from '../engine/types'
 import { TRACK_META } from '../templates/tracks'
+import { LANE_DAY } from '../engine/shelf'
 
 interface ExampleSeed {
   answers: Answers
@@ -8,6 +9,129 @@ interface ExampleSeed {
   checks: string[]
   pack: Omit<Pack, 'checklist'>
   checklistDone: boolean[]
+}
+
+interface ShelfSeed {
+  title: string
+  note?: string
+  lane: ShelfLane
+  done?: boolean
+}
+
+interface ReviewSeed {
+  label: string
+  metrics: ReviewMetrics
+  nextVariable: VariableKey
+}
+
+const SHELF_SEEDS: Record<Locale, Record<TrackId, ShelfSeed[]>> = {
+  en: {
+    editing: [
+      { title: 'How to hide jump cuts with a quick zoom', note: 'Tried it on my first clip — it works', lane: 'making', done: true },
+      { title: 'Three ways to write a hook in the first 3 seconds', note: 'for titles and the opening line', lane: 'packaging', done: true },
+      { title: 'Stop overthinking: post before you feel ready', lane: 'mindset' },
+      { title: 'How to pick a topic your viewers actually search for', note: 'the question method', lane: 'topic' },
+      { title: 'What to write in your first shot list', lane: 'storyboard' },
+      { title: 'Platform rules: why “guaranteed results” gets posts limited', lane: 'publishing' },
+      { title: 'How to read your first 24 hours of views', lane: 'review' },
+    ],
+    wechat: [
+      { title: 'How to write an opening that keeps people reading', note: 'first three sentences = the scene', lane: 'script', done: true },
+      { title: 'Title formulas that put the promise first', lane: 'packaging' },
+      { title: 'Finding your niche: who you write for', lane: 'positioning' },
+      { title: 'How to pick a topic question your reader is already asking', lane: 'topic' },
+      { title: 'WeChat article rules: what counts as an ad or a promise', lane: 'publishing' },
+      { title: 'How to read your first article’s shares and saves', lane: 'review' },
+    ],
+    comic: [
+      { title: 'How to keep a character consistent across AI images', lane: 'making', done: true },
+      { title: 'Writing a 60-second story in five beats', lane: 'script', done: true },
+      { title: 'How to pick a strange-but-true story idea', lane: 'topic' },
+      { title: 'AI content labels: where to put them', lane: 'publishing' },
+      { title: 'Reading saves and follows on your first episode', lane: 'review' },
+    ],
+    persona: [
+      { title: 'Keeping your AI avatar consistent between videos', lane: 'making', done: true },
+      { title: 'How to write an honest drawback into a product script', lane: 'script', done: true },
+      { title: 'Where to put the “AI presenter” label', lane: 'publishing' },
+      { title: 'Pick a product idea you actually use', lane: 'topic' },
+      { title: 'Reading follows and saves on your first pick', lane: 'review' },
+    ],
+  },
+  zh: {
+    editing: [
+      { title: '切掉口头禅后，用一个推镜藏住跳剪', note: '在第一条片子上试了，有效', lane: 'making', done: true },
+      { title: '钩子怎么写：前三秒留住人的三种开头', note: '留给标题和第一句', lane: 'packaging', done: true },
+      { title: '别等准备好了再发：第一条视频先发出去再改', lane: 'mindset' },
+      { title: '怎么选一个观众真的会搜的选题', note: '用提问法', lane: 'topic' },
+      { title: '第一条分镜表里该写什么', lane: 'storyboard' },
+      { title: '平台规则：为什么写「保证有效」会被限流', lane: 'publishing' },
+      { title: '发出去 24 小时，先看这几个数据', lane: 'review' },
+    ],
+    wechat: [
+      { title: '第一段怎么写，读者才愿意往下看', note: '第一段 = 场景', lane: 'script', done: true },
+      { title: '把承诺放进标题前 20 个字的写法', lane: 'packaging' },
+      { title: '先想清楚定位：为什么只写给一个具体的读者', lane: 'positioning' },
+      { title: '怎么选一个读者正在搜的问题当选题', lane: 'topic' },
+      { title: '公众号规则：什么算广告、什么算承诺', lane: 'publishing' },
+      { title: '第一篇文章的转发和收藏怎么看', lane: 'review' },
+    ],
+    comic: [
+      { title: '让 AI 角色每张图都长得一样的设定法', lane: 'making', done: true },
+      { title: '60 秒小故事的脚本骨架：五句话', lane: 'script', done: true },
+      { title: '怎么找一个有点怪但真实的小故事选题', lane: 'topic' },
+      { title: 'AI 生成内容要在哪里标注', lane: 'publishing' },
+      { title: '第一集的数据怎么看：收藏、关注和完播', lane: 'review' },
+    ],
+    persona: [
+      { title: '让 AI 形象每条视频保持一致的设定法', lane: 'making', done: true },
+      { title: '在口播脚本里写进一个诚实缺点', lane: 'script', done: true },
+      { title: '「AI 出镜」标注放在哪里', lane: 'publishing' },
+      { title: '怎么挑一个自己真在用的商品当选题', lane: 'topic' },
+      { title: '第一条推荐的关注和收藏数据怎么看', lane: 'review' },
+    ],
+  },
+}
+
+const REVIEW_SEEDS: Record<Locale, Record<TrackId, ReviewSeed[]>> = {
+  en: {
+    editing: [
+      { label: 'Post #1 — Why your export looks blurry', metrics: { views: 180, likes: 9, saves: 12, comments: 2, follows: 1, completion: 38 }, nextVariable: 'series' },
+      { label: 'Post #2 — Hide jump cuts in 3 taps', metrics: { views: 320, likes: 24, saves: 19, comments: 7, follows: 2, completion: 27 }, nextVariable: 'cta' },
+      { label: 'Post #3 — Voice first, then screen shots', metrics: { views: 140, likes: 4, saves: 3, comments: 1, follows: 0, completion: 18 }, nextVariable: 'hook' },
+    ],
+    wechat: [
+      { label: 'Article #1 — The one-page status note', metrics: { views: 96, likes: 7, saves: 11, comments: 2, follows: 1, completion: null }, nextVariable: 'series' },
+      { label: 'Article #2 — The first week as a new manager', metrics: { views: 210, likes: 18, saves: 16, comments: 9, follows: 4, completion: null }, nextVariable: 'topic' },
+    ],
+    comic: [
+      { label: 'Ep. 01 — The 3 a.m. coffee machine', metrics: { views: 520, likes: 41, saves: 22, comments: 15, follows: 9, completion: 46 }, nextVariable: 'takeaway' },
+      { label: 'Ep. 02 — The parcel with no address', metrics: { views: 240, likes: 11, saves: 6, comments: 2, follows: 1, completion: 21 }, nextVariable: 'hook' },
+    ],
+    persona: [
+      { label: 'Pick #1 — The desk lamp', metrics: { views: 410, likes: 12, saves: 9, comments: 3, follows: 1, completion: 39 }, nextVariable: 'takeaway' },
+      { label: 'Pick #2 — The clip-on fan', metrics: { views: 300, likes: 5, saves: 3, comments: 1, follows: 0, completion: 19 }, nextVariable: 'hook' },
+    ],
+  },
+  zh: {
+    editing: [
+      { label: '第 1 条——导出后为什么变糊', metrics: { views: 180, likes: 9, saves: 12, comments: 2, follows: 1, completion: 38 }, nextVariable: 'series' },
+      { label: '第 2 条——三下藏住跳剪', metrics: { views: 320, likes: 24, saves: 19, comments: 7, follows: 2, completion: 27 }, nextVariable: 'cta' },
+      { label: '第 3 条——先录口播，再加录屏', metrics: { views: 140, likes: 4, saves: 3, comments: 1, follows: 0, completion: 18 }, nextVariable: 'hook' },
+    ],
+    wechat: [
+      { label: '第 1 篇——给老板的一页纸进度说明', metrics: { views: 96, likes: 7, saves: 11, comments: 2, follows: 1, completion: null }, nextVariable: 'series' },
+      { label: '第 2 篇——当上管理者后的第一周', metrics: { views: 210, likes: 18, saves: 16, comments: 9, follows: 4, completion: null }, nextVariable: 'topic' },
+    ],
+    comic: [
+      { label: '第 1 集——凌晨三点的咖啡机', metrics: { views: 520, likes: 41, saves: 22, comments: 15, follows: 9, completion: 46 }, nextVariable: 'takeaway' },
+      { label: '第 2 集——没有地址的包裹', metrics: { views: 240, likes: 11, saves: 6, comments: 2, follows: 1, completion: 21 }, nextVariable: 'hook' },
+    ],
+    persona: [
+      { label: '第 1 条——让我不再开吸顶灯的台灯', metrics: { views: 410, likes: 12, saves: 9, comments: 3, follows: 1, completion: 39 }, nextVariable: 'takeaway' },
+      { label: '第 2 条——比笔记本还安静的夹扇', metrics: { views: 300, likes: 5, saves: 3, comments: 1, follows: 0, completion: 19 }, nextVariable: 'hook' },
+    ],
+  },
 }
 
 function makeProject(trackId: TrackId, locale: Locale, seed: ExampleSeed): Project {
@@ -29,6 +153,22 @@ function makeProject(trackId: TrackId, locale: Locale, seed: ExampleSeed): Proje
         done: seed.checklistDone[index] ?? false,
       })),
     },
+    shelf: SHELF_SEEDS[locale][trackId].map((item, index) => ({
+      id: `s${index + 1}`,
+      title: item.title,
+      note: item.note ?? '',
+      url: '',
+      lane: item.lane,
+      day: LANE_DAY[item.lane],
+      done: Boolean(item.done),
+    })),
+    reviews: REVIEW_SEEDS[locale][trackId].map((item, index) => ({
+      id: `r${index + 1}`,
+      createdAt: `2026-12-${String(24 + index).padStart(2, '0')}T10:00:00.000Z`,
+      label: item.label,
+      metrics: item.metrics,
+      nextVariable: item.nextVariable,
+    })),
     isExample: true,
   }
 }
@@ -295,7 +435,7 @@ const PERSONA_EN: ExampleSeed = {
       { id: 'l3', role: 'point', text: 'The lamp clamps to the shelf and spreads light evenly across the desk — not into the camera.', shotSize: 'Close-up', visual: 'Lamp bar glowing over the desk; laptop camera facing forward', subtitle: 'even light' },
       { id: 'l4', role: 'point', text: 'It has three colour temperatures, and the warmest one is easy on the eyes at night.', shotSize: 'Close-up', visual: 'A finger taps the button: warm, neutral, cool', subtitle: '3 settings' },
       { id: 'l5', role: 'turn', text: 'One thing the product page buries: the clamp only fits shelves under five centimetres thick. Mine fit — check yours first.', shotSize: 'Medium', visual: 'Nova holding a ruler against the shelf edge', subtitle: '5 cm max' },
-      { id: 'l6', role: 'close', text: 'I only show gadgets I actually use. Next: a fan quieter than my laptop.', shotSize: 'Close-up', visual: 'End card: next pick', subtitle: 'next' },
+      { id: 'l6', role: 'close', text: 'I only show gadgets I actually use. Tell me what to test next — maybe a fan quieter than my laptop.', shotSize: 'Close-up', visual: 'End card: next pick', subtitle: 'next' },
     ],
     cover: { main: 'The lamp that replaced my ceiling light', sub: "An AI presenter's honest pick", corner: 'AI presenter · Ep. 01' },
   },
@@ -331,7 +471,7 @@ const PERSONA_ZH: ExampleSeed = {
       { id: 'l3', role: 'point', text: '它夹在隔板上，把光均匀铺满桌面，而不是直射镜头。', shotSize: '特写', visual: '灯条亮起，光铺满桌面；笔记本摄像头正对', subtitle: '光铺满桌面' },
       { id: 'l4', role: 'point', text: '三档色温可调，最暖的那一档晚上看不刺眼。', shotSize: '特写', visual: '手指按按钮：暖光 / 中性 / 冷光', subtitle: '三档色温' },
       { id: 'l5', role: 'turn', text: '商品页藏着一句：夹子只适合五厘米以内的隔板。我的刚好卡上——你先量一下自己的。', shotSize: '中景', visual: '诺娃拿尺子量隔板边缘', subtitle: '≤5 厘米' },
-      { id: 'l6', role: 'close', text: '我只讲自己真实在用的东西。下一条：一台比笔记本还安静的风扇。', shotSize: '特写', visual: '片尾卡：下一个选品', subtitle: '下一条' },
+      { id: 'l6', role: 'close', text: '我只讲自己真实在用的东西。下一条想看我测什么，留言告诉我——比如一台比笔记本还安静的风扇。', shotSize: '特写', visual: '片尾卡：下一个选品', subtitle: '下一条' },
     ],
     cover: { main: '治好我下午犯困的台灯', sub: 'AI 出镜的诚实推荐', corner: 'AI 出镜 · 第 01 条' },
   },

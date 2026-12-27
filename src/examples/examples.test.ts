@@ -27,6 +27,10 @@ describe('example projects', () => {
         expect(project.pack.lines[project.pack.lines.length - 1].role).toBe('close')
         expect(project.pack.cover.main.length).toBeGreaterThan(3)
         expect(project.pack.checklist).toHaveLength(6)
+        expect(project.shelf.length).toBeGreaterThanOrEqual(5)
+        expect(project.shelf.every((item) => item.title.length > 5 && item.day >= 1 && item.day <= 7)).toBe(true)
+        expect(project.reviews.length).toBeGreaterThanOrEqual(2)
+        expect(project.reviews.every((review) => review.label.length > 0 && review.metrics.views >= 0)).toBe(true)
         if (trackId !== 'wechat') {
           expect(project.pack.lines.every((l) => Boolean(l.shotSize) && Boolean(l.visual))).toBe(true)
         } else {
@@ -60,6 +64,7 @@ describe('example projects', () => {
           expect(day.steps.length).toBeGreaterThanOrEqual(2)
           expect(day.doneWhen.length).toBeGreaterThanOrEqual(1)
           expect(day.minutes).toBeGreaterThanOrEqual(20)
+          expect(day.minutes).toBeLessThanOrEqual(60)
         }
       }
     }

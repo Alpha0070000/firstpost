@@ -2,13 +2,17 @@ import { useMemo } from 'react'
 import { useStore } from '../state/context'
 import { navigate } from '../state/router'
 import { TRACK_ORDER, isVideoTrack } from '../engine/types'
-import type { PackLine, Role } from '../engine/types'
+import type { Locale, PackLine, Role } from '../engine/types'
 import { TRACK_META } from '../templates/tracks'
 import { computeTimings, formatSeconds, readingUnits } from '../engine/timing'
 import { hookSeconds, packToMarkdown, packTotals } from '../engine/pack'
 import { buildExampleProject } from '../examples'
 import { formatTemplate } from '../i18n/ui'
+import type { Ui } from '../i18n/ui'
 import { CopyButton } from '../components/CopyButton'
+import { lintTexts, lintUnitLabel } from '../engine/linter'
+import type { LintNote } from '../engine/linter'
+import { buildHandoff } from '../engine/handoff'
 
 const VIDEO_ROLES: Role[] = ['hook', 'problem', 'point', 'turn', 'close']
 const ARTICLE_ROLES: Role[] = ['hook', 'context', 'point', 'turn', 'close']
@@ -23,6 +27,24 @@ function downloadText(filename: string, text: string, mime: string) {
   URL.revokeObjectURL(url)
 }
 
+function lintNoteText(note: LintNote, lang: Locale, ui: Ui): string {
+  const params = note.params ?? {}
+  switch (note.kind) {
+    case 'cliche':
+      return formatTemplate(ui.pack.lintCliche, { n: params.n ?? '', phrase: params.phrase ?? '' })
+    case 'long':
+      return formatTemplate(ui.pack.lintLong, { n: params.n ?? '', count: params.count ?? '', unit: lintUnitLabel(String(params.unit ?? 'words'), lang) })
+    case 'filler':
+      return formatTemplate(ui.pack.lintFiller, { n: params.n ?? '', count: params.count ?? '' })
+    case 'promise':
+      return formatTemplate(ui.pack.lintPromise, { n: params.n ?? '', phrase: params.phrase ?? '' })
+    case 'hook':
+      return formatTemplate(ui.pack.lintHook, { seconds: formatSeconds(Number(params.seconds ?? 0), lang) })
+    case 'cta':
+      return ui.pack.lintCta
+  }
+}
+
 export function Pack() {
   const { lang, ui, state, dispatch, scope, project, apply } = useStore()
 
@@ -31,6 +53,11 @@ export function Pack() {
     () => (project && video ? computeTimings(project.pack.lines, lang) : null),
     [project, video, lang],
   )
+  const lintNotes = useMemo(
+    () => (project ? lintTexts(project.pack.lines.map((line) => line.text), lang, isVideoTrack(project.trackId)) : []),
+    [project, lang],
+  )
+  const handoff = useMemo(() => (project ? buildHandoff(project, lang) : null), [project, lang])
 
   if (!project) {
     return (
@@ -497,6 +524,24 @@ export function Pack() {
         </button>
       </section>
 
+      {/* Copy check (rule-based linter) ------------------------------------ */}
+      <section className="pack-block lint-block" aria-labelledby="lint-title">
+        <div className="pack-block__head">
+          <h2 id="lint-title">{ui.pack.lintTitle}</h2>
+          <span className={`tag${lintNotes.length > 0 ? ' tag--warn' : ' tag--done'}`}>
+            {lintNotes.length > 0 ? formatTemplate(ui.pack.lintCount, { n: lintNotes.length }) : ui.pack.lintClean}
+          </span>
+        </div>
+        <p className="hint">{ui.pack.lintHint}</p>
+        {lintNotes.length > 0 && (
+          <ul className="lint-list">
+            {lintNotes.map((note) => (
+              <li key={note.id}>{lintNoteText(note, lang, ui)}</li>
+            ))}
+          </ul>
+        )}
+      </section>
+
       {/* Cover copy -------------------------------------------------------- */}
       <section className="pack-block" aria-labelledby="cover-title">
         <div className="pack-block__head">
@@ -573,6 +618,37 @@ export function Pack() {
           ))}
         </ul>
       </section>
+
+      {/* Agent handoff ----------------------------------------------------- */}
+      {handoff && (
+        <section className="pack-block handoff-block" aria-labelledby="handoff-title">
+          <div className="pack-block__head">
+            <h2 id="handoff-title">{ui.handoff.title}</h2>
+          </div>
+          <p className="hint">{ui.handoff.hint}</p>
+          <div className="handoff-actions">
+            <CopyButton getText={() => handoff.brief} label={ui.handoff.copyBrief} className="btn btn--primary" />
+            <button
+              type="button"
+              className="btn btn--ghost"
+              onClick={() => downloadText(`${handoff.filenameBase}.md`, handoff.brief, 'text/markdown;charset=utf-8')}
+            >
+              {ui.handoff.downloadBrief}
+            </button>
+            <button
+              type="button"
+              className="btn btn--ghost"
+              onClick={() => downloadText(`${handoff.filenameBase}.json`, handoff.json, 'application/json;charset=utf-8')}
+            >
+              {ui.handoff.downloadJson}
+            </button>
+          </div>
+          <details className="handoff-preview">
+            <summary>{ui.handoff.preview}</summary>
+            <pre className="handoff-pre">{handoff.brief}</pre>
+          </details>
+        </section>
+      )}
 
       <footer className="pack-foot">
         <CopyButton getText={() => packToMarkdown(project, lang)} label={ui.pack.copyAll} className="btn btn--primary btn--big" />

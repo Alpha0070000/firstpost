@@ -33,7 +33,7 @@ export const TRACK_META: Record<TrackId, Record<Locale, TrackMeta>> = {
         'Hook (0–3s) → Problem → two or three steps → Turn (the real insight) → Close. One tip per video, 45–60 seconds.',
       tradeoffs: [
         'You need to be heard and seen a little, and you need an editor you can drive.',
-        'Day 5 (record + edit) is the heaviest day — expect 60–90 minutes the first time.',
+        'Day 5 (record + edit) is the heaviest day — it uses the full 60 minutes the first time.',
         'The first two videos will feel slow to make. That is normal, not a sign to stop.',
       ],
       tools: ['Phone or camera to record', 'One editor you already have (e.g. CapCut / 剪映, DaVinci Resolve)', 'A notes app for the script'],
@@ -66,7 +66,7 @@ export const TRACK_META: Record<TrackId, Record<Locale, TrackMeta>> = {
         '钩子（0–3 秒）→ 问题 → 两三个步骤 → 转折（真正的门道）→ 收束。一条视频只讲一个技巧，45–60 秒。',
       tradeoffs: [
         '需要出声、稍微出镜，还要有一个你能顺手的剪辑软件。',
-        '第 5 天（录制 + 剪辑）最重——第一次预计要 60–90 分钟。',
+        '第 5 天（录制 + 剪辑）最重——第一次会用满 60 分钟。',
         '前两条做起来会慢，这是正常的，不是停下来的信号。',
       ],
       tools: ['手机或相机用来录', '一个你已有的剪辑软件（如剪映、DaVinci Resolve）', '一个记脚本的笔记应用'],

@@ -1637,3 +1637,404 @@
     margin-left: 36px;
   }
 }
+
+/* ---------- Wizard: industry select ---------------------------------------- */
+.wizard__industry {
+  margin: 4px 0 18px;
+  max-width: 420px;
+}
+.select--wide {
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  width: 100%;
+}
+
+/* ---------- Playbooks ------------------------------------------------------- */
+.playbooks-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+}
+.playbooks-meta .hint {
+  margin: 0;
+}
+.playbooks-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.playbook-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+}
+.playbook-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.playbook-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.tag--version {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.playbook-card h2 {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+.playbook-card__summary {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--fg);
+}
+.playbook-card__platform,
+.playbook-card__when {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.playbook-card__steps ol {
+  margin: 6px 0 0;
+  padding-left: 1.3em;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.playbook-card__tip {
+  margin: 4px 0 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-size: 0.86rem;
+  color: var(--fg);
+}
+
+/* ---------- Pricing --------------------------------------------------------- */
+.banner--info {
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 0.93rem;
+  color: var(--fg);
+}
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.price-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 20px 22px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.price-card--featured {
+  border-color: var(--accent);
+}
+.price-card h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+}
+.price-card__tagline {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  min-height: 2.8em;
+}
+.price-card__price {
+  margin: 4px 0 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.price-card__amount {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.price-card__usd {
+  font-size: 1rem;
+  color: var(--muted);
+}
+.price-card__per {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.price-card .tick-list {
+  flex: 1;
+}
+.price-card__cta {
+  margin-top: 10px;
+  align-self: stretch;
+}
+.pricing-waitlist-note {
+  margin: 0 0 22px;
+}
+.pricing-faq dl {
+  margin: 10px 0 0;
+}
+.faq-item {
+  padding: 10px 0;
+  border-top: 1px dashed var(--line);
+}
+.faq-item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.faq-item dt {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.faq-item dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.55;
+  max-width: 74ch;
+}
+
+/* ---------- Cloud sync & share --------------------------------------------- */
+.cloud-card {
+  margin-top: 18px;
+}
+.cloud-card__row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.cloud-auth {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px 14px;
+  margin-top: 12px;
+  align-items: end;
+}
+.cloud-auth__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.cloud-auth .form-error,
+.cloud-auth .hint {
+  grid-column: 1 / -1;
+}
+.cloud-section {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+}
+.cloud-section h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg);
+}
+.cloud-sync {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+.cloud-sync .hint {
+  margin: 0;
+}
+.cloud-sync .notice,
+.cloud-share .notice,
+.pricing-page .notice {
+  font-size: 0.88rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+.cloud-share {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.cloud-share p {
+  margin: 0;
+}
+.share-url {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  font-size: 0.86rem;
+}
+.share-url code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.cloud-share__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ---------- Shared read-only view ------------------------------------------- */
+.shared-page {
+  max-width: 920px;
+  margin: 0 auto;
+}
+.shared-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.shared-page .brand {
+  margin-right: 0;
+}
+.shared-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+  line-height: 1.12;
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+.shared-page .banner--info {
+  margin-top: 14px;
+}
+.shared-plan {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.shared-day {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--bg);
+}
+.shared-day--done {
+  background: transparent;
+}
+.shared-day__head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.shared-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.shared-step--done {
+  color: var(--ok);
+}
+.shared-page .pack-block h3 {
+  margin: 16px 0 6px;
+}
+.shared-page .pack-block h3:first-of-type {
+  margin-top: 6px;
+}
+.shared-topic {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px 16px;
+  font-size: 0.92rem;
+}
+.shared-topic dt {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.shared-topic dd {
+  margin: 0;
+}
+.shared-titles {
+  margin: 0;
+  padding-left: 1.3em;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.94rem;
+}
+.shared-line-text {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+.shared-section {
+  padding: 10px 0;
+  border-top: 1px dashed var(--line);
+}
+.shared-section h4 {
+  margin: 0 0 4px;
+  font-size: 0.98rem;
+}
+.shared-section p {
+  margin: 0 0 4px;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+.shared-page .pack-block .check input {
+  cursor: default;
+}
+
+@media (max-width: 640px) {
+  .playbook-grid {
+    grid-template-columns: 1fr;
+  }
+  .price-card__tagline {
+    min-height: 0;
+  }
+}

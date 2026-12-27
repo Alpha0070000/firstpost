@@ -68,6 +68,22 @@ describe('diagnose', () => {
     expect(d.suggestedVariable).toBe('topic')
   })
 
+  it('footfall: views came but no redemptions or visits (local business)', () => {
+    const d = diagnose(entry({ views: 600, likes: 25, saves: 10, comments: 3, follows: 5, completion: 36, redemptions: 0, visits: 0 }), [])
+    expect(d.key).toBe('footfall')
+    expect(d.suggestedVariable).toBe('hook')
+  })
+
+  it('local business with redemptions is not flagged as footfall', () => {
+    const d = diagnose(entry({ views: 600, likes: 25, saves: 10, comments: 3, follows: 5, completion: 36, redemptions: 4, visits: 0 }), [])
+    expect(d.key).not.toBe('footfall')
+  })
+
+  it('footfall never fires for lanes without redemption or visit metrics', () => {
+    const d = diagnose(entry({ views: 600, likes: 25, saves: 10, comments: 3, follows: 5, completion: 36 }), [])
+    expect(d.key).not.toBe('footfall')
+  })
+
   it('steady: solid signal with nothing to fix', () => {
     const d = diagnose(entry({ views: 300, likes: 12, saves: 6, comments: 1, follows: 5 }), [])
     expect(d.key).toBe('steady')
@@ -81,11 +97,12 @@ describe('diagnose', () => {
 })
 
 describe('diagnoseAll on example projects', () => {
-  const cases: { track: 'editing' | 'wechat' | 'comic' | 'persona'; keys: string[]; variables: string[] }[] = [
+  const cases: { track: 'editing' | 'wechat' | 'comic' | 'persona' | 'local'; keys: string[]; variables: string[] }[] = [
     { track: 'editing', keys: ['reference', 'identity', 'hook'], variables: ['series', 'cta', 'hook'] },
     { track: 'wechat', keys: ['reference', 'questions'], variables: ['series', 'topic'] },
     { track: 'comic', keys: ['steady', 'hook'], variables: ['takeaway', 'hook'] },
     { track: 'persona', keys: ['steady', 'hook'], variables: ['takeaway', 'hook'] },
+    { track: 'local', keys: ['steady', 'footfall'], variables: ['takeaway', 'hook'] },
   ]
   for (const c of cases) {
     for (const locale of ['en', 'zh'] as const) {

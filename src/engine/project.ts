@@ -6,12 +6,13 @@ import { LANE_DAY, SHELF_LANES, classifySaved } from './shelf'
 import { VARIABLE_KEYS } from './review'
 import { defaultRunway } from './plan'
 
-export function newMineProject(trackId: TrackId, answers: Answers, topicNote: string, locale: Locale): Project {
+export function newMineProject(trackId: TrackId, answers: Answers, topicNote: string, locale: Locale, industry?: string | null): Project {
   const meta = TRACK_META[trackId][locale]
   const now = new Date().toISOString()
   return {
     id: `mine-${Date.now()}`,
     trackId,
+    industry: trackId === 'local' ? (industry && ['restaurant', 'beauty', 'retail', 'repair'].includes(industry) ? industry : 'restaurant') : null,
     createdAt: now,
     updatedAt: now,
     answers,
@@ -50,15 +51,21 @@ export function sanitizeImportedProject(raw: unknown, fallbackLocale: Locale): P
   const video = isVideoTrack(trackId as TrackId)
   const lines: PackLine[] = packRaw.lines
     .filter(isRecord)
-    .map((line, index) => ({
-      id: asString(line.id, `l${index + 1}`),
-      role: (['hook', 'problem', 'context', 'point', 'turn', 'close'].includes(asString(line.role)) ? line.role : 'point') as PackLine['role'],
-      text: asString(line.text),
-      shotSize: video ? asString(line.shotSize) : undefined,
-      visual: video ? asString(line.visual) : undefined,
-      subtitle: video ? asString(line.subtitle) : undefined,
-      heading: video ? undefined : asString(line.heading),
-    }))
+    .map((line, index) => {
+      const clean: PackLine = {
+        id: asString(line.id, `l${index + 1}`),
+        role: (['hook', 'problem', 'context', 'point', 'turn', 'close'].includes(asString(line.role)) ? line.role : 'point') as PackLine['role'],
+        text: asString(line.text),
+      }
+      if (video) {
+        clean.shotSize = asString(line.shotSize)
+        clean.visual = asString(line.visual)
+        clean.subtitle = asString(line.subtitle)
+      } else if (typeof line.heading === 'string') {
+        clean.heading = line.heading
+      }
+      return clean
+    })
   if (lines.length === 0) return null
   const topicRaw = isRecord(packRaw.topic) ? packRaw.topic : {}
   const coverRaw = isRecord(packRaw.cover) ? packRaw.cover : {}
@@ -124,12 +131,22 @@ export function sanitizeImportedProject(raw: unknown, fallbackLocale: Locale): P
       }
       const completionRaw = m.completion
       const completion = completionRaw === null || completionRaw === undefined || completionRaw === '' ? null : Math.min(100, num(completionRaw))
+      const optionalNumber = (value: unknown) => (value === null || value === undefined || value === '' ? null : num(value))
       const variableRaw = asString(item.nextVariable) as VariableKey
       return {
         id: asString(item.id, `r${index + 1}`),
         createdAt: asString(item.createdAt, now),
         label: asString(item.label, 'Post').slice(0, 120),
-        metrics: { views: num(m.views), likes: num(m.likes), saves: num(m.saves), comments: num(m.comments), follows: num(m.follows), completion },
+        metrics: {
+          views: num(m.views),
+          likes: num(m.likes),
+          saves: num(m.saves),
+          comments: num(m.comments),
+          follows: num(m.follows),
+          completion,
+          redemptions: optionalNumber(m.redemptions),
+          visits: optionalNumber(m.visits),
+        },
         nextVariable: VARIABLE_KEYS.includes(variableRaw) ? variableRaw : 'takeaway',
       }
     })
@@ -139,9 +156,13 @@ export function sanitizeImportedProject(raw: unknown, fallbackLocale: Locale): P
     if (!found) return base
     return { index: base.index, title: asString(found.title).slice(0, 120), status: found.status === 'published' ? 'published' : 'planned' }
   })
+  const industryRaw = asString(raw.industry)
+  const industry =
+    trackId === 'local' ? (['restaurant', 'beauty', 'retail', 'repair'].includes(industryRaw) ? industryRaw : 'restaurant') : null
   return {
     id: asString(raw.id, `mine-${Date.now()}`),
     trackId: trackId as TrackId,
+    industry,
     createdAt: asString(raw.createdAt, now),
     updatedAt: now,
     answers,

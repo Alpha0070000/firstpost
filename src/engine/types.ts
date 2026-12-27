@@ -1,12 +1,12 @@
 export type Locale = 'en' | 'zh'
 
-export type TrackId = 'editing' | 'comic' | 'wechat' | 'persona'
+export type TrackId = 'editing' | 'comic' | 'wechat' | 'persona' | 'local'
 
 export type TimeAnswer = 'short' | 'medium' | 'long'
 export type FaceAnswer = 'face' | 'voice' | 'none'
 export type ToolsAnswer = 'phone' | 'editor' | 'ai' | 'writing'
-export type FormatAnswer = 'short' | 'comic' | 'article' | 'unsure'
-export type GoalAnswer = 'portfolio' | 'service' | 'affiliate' | 'trust' | 'unsure'
+export type FormatAnswer = 'short' | 'promo' | 'comic' | 'article' | 'unsure'
+export type GoalAnswer = 'portfolio' | 'service' | 'affiliate' | 'trust' | 'customers' | 'unsure'
 export type StreakAnswer = 'yes' | 'unsure'
 export type RefsAnswer = 'yes' | 'notyet'
 
@@ -112,6 +112,10 @@ export interface ReviewMetrics {
   follows: number
   /** Average completion in percent (0–100) when the platform shows it, otherwise null. */
   completion: number | null
+  /** Local-business lane only: group-buy vouchers redeemed. Absent/undefined for other lanes. */
+  redemptions?: number | null
+  /** Local-business lane only: in-store visits reported by the owner. Absent/undefined for other lanes. */
+  visits?: number | null
 }
 
 export interface ReviewEntry {
@@ -146,10 +150,12 @@ export interface Project {
   reviews: ReviewEntry[]
   /** The 10-post cold-start runway: publish ten before judging the format. */
   runway: RunwayItem[]
+  /** Local-business lane only: restaurant | beauty | retail | repair. */
+  industry?: string | null
   isExample?: boolean
 }
 
-export const TRACK_ORDER: TrackId[] = ['editing', 'wechat', 'comic', 'persona']
+export const TRACK_ORDER: TrackId[] = ['editing', 'wechat', 'comic', 'persona', 'local']
 
 export function isVideoTrack(trackId: TrackId): boolean {
   return trackId !== 'wechat'

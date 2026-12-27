@@ -41,7 +41,7 @@ describe('example projects', () => {
   }
 
   it('example runway: 10 posts, the logged ones marked published', () => {
-    const expectedPublished: Record<string, number> = { editing: 3, wechat: 2, comic: 2, persona: 2 }
+    const expectedPublished: Record<string, number> = { editing: 3, wechat: 2, comic: 2, persona: 2, local: 2 }
     for (const locale of locales) {
       for (const trackId of TRACK_ORDER) {
         const project = buildExampleProject(trackId, locale)

@@ -6,6 +6,7 @@ const editing: Answers = { time: 'medium', face: 'face', tools: 'editor', format
 const wechat: Answers = { time: 'short', face: 'none', tools: 'writing', format: 'article', goal: 'trust', streak: 'yes', refs: 'yes' }
 const comic: Answers = { time: 'long', face: 'none', tools: 'ai', format: 'comic', goal: 'portfolio', streak: 'yes', refs: 'yes' }
 const persona: Answers = { time: 'medium', face: 'none', tools: 'ai', format: 'short', goal: 'affiliate', streak: 'yes', refs: 'notyet' }
+const local: Answers = { time: 'medium', face: 'face', tools: 'phone', format: 'promo', goal: 'customers', streak: 'yes', refs: 'yes' }
 
 describe('wizard questions', () => {
   it('covers the seven scored questions with unique option values', () => {
@@ -53,6 +54,19 @@ describe('recommend', () => {
     expect(rec.primary).toBe('persona')
     expect(rec.backup).toBe('comic')
     expect(rec.scores.persona).toBeGreaterThan(rec.scores.editing)
+  })
+
+  it('recommends local business promo with editing explainers as backup', () => {
+    const rec = recommend(local, 'en')
+    expect(rec.primary).toBe('local')
+    expect(rec.backup).toBe('editing')
+    expect(rec.reasons.some((r) => /local shop/i.test(r))).toBe(true)
+  })
+
+  it('local business reasons are localized in Chinese', () => {
+    const rec = recommend(local, 'zh')
+    expect(rec.primary).toBe('local')
+    expect(rec.reasons.every((r) => /[\u4e00-\u9fff]/.test(r))).toBe(true)
   })
 
   it('returns localized reasons', () => {

@@ -19,9 +19,11 @@ interface FormState {
   comments: string
   follows: string
   completion: string
+  redemptions: string
+  visits: string
 }
 
-const EMPTY_FORM: FormState = { label: '', views: '', likes: '', saves: '', comments: '', follows: '', completion: '' }
+const EMPTY_FORM: FormState = { label: '', views: '', likes: '', saves: '', comments: '', follows: '', completion: '', redemptions: '', visits: '' }
 
 function toNumber(value: string): number {
   const trimmed = value.trim()
@@ -102,6 +104,16 @@ function MetricsChips({ metrics, ui, lang }: { metrics: ReviewMetrics; ui: Ui; l
           {ui.review.completionShort}: {metrics.completion}%
         </span>
       )}
+      {metrics.redemptions != null && (
+        <span className="tag">
+          {ui.review.redemptionsShort}: {formatCount(metrics.redemptions, lang)}
+        </span>
+      )}
+      {metrics.visits != null && (
+        <span className="tag">
+          {ui.review.visitsShort}: {formatCount(metrics.visits, lang)}
+        </span>
+      )}
     </div>
   )
 }
@@ -134,6 +146,7 @@ export function Review() {
 
   const meta = TRACK_META[project.trackId][lang]
   const r = ui.review
+  const isLocal = project.trackId === 'local'
   const reviews = project.reviews ?? []
   const latest = analyses.length > 0 ? analyses[analyses.length - 1] : null
 
@@ -158,6 +171,12 @@ export function Review() {
       comments: Math.round(toNumber(form.comments)),
       follows: Math.round(toNumber(form.follows)),
       completion,
+      ...(isLocal
+        ? {
+            redemptions: form.redemptions.trim() === '' ? null : Math.round(toNumber(form.redemptions)),
+            visits: form.visits.trim() === '' ? null : Math.round(toNumber(form.visits)),
+          }
+        : {}),
     }
     const fallbackLabel = lang === 'zh' ? `第 ${reviews.length + 1} 条` : `Post ${reviews.length + 1}`
     const label = form.label.trim() || fallbackLabel
@@ -281,6 +300,18 @@ export function Review() {
             <span className="field-label">{r.completion}</span>
             <input className="input" inputMode="numeric" value={form.completion} placeholder="—" onChange={(event) => setField('completion', event.target.value)} />
           </label>
+          {isLocal && (
+            <>
+              <label className="field">
+                <span className="field-label">{r.redemptions}</span>
+                <input className="input" inputMode="numeric" value={form.redemptions} placeholder="—" onChange={(event) => setField('redemptions', event.target.value)} />
+              </label>
+              <label className="field">
+                <span className="field-label">{r.visits}</span>
+                <input className="input" inputMode="numeric" value={form.visits} placeholder="—" onChange={(event) => setField('visits', event.target.value)} />
+              </label>
+            </>
+          )}
           <div className="review-form__actions">
             <button type="submit" className="btn btn--primary">
               {r.submit}

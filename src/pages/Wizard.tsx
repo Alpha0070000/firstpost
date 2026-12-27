@@ -12,12 +12,13 @@ export function Wizard() {
   const [answers, setAnswers] = useState<Answers>(() => defaultAnswers())
   const [step, setStep] = useState(0)
   const [topicNote, setTopicNote] = useState('')
+  const [industry, setIndustry] = useState('restaurant')
 
   const totalSteps = QUESTIONS.length
 
   const startProject = (trackId: TrackId) => {
     if (state.mine && !window.confirm(ui.wizard.replaceWarning)) return
-    const project = newMineProject(trackId, answers, topicNote, lang)
+    const project = newMineProject(trackId, answers, topicNote, lang, trackId === 'local' ? industry : null)
     dispatch({ type: 'CREATE_MINE', project })
     navigate('plan')
   }
@@ -69,6 +70,8 @@ export function Wizard() {
 
   // --- Topic note ----------------------------------------------------------
   if (step === QUESTIONS.length) {
+    const recAtEnd = recommend(answers, lang)
+    const showIndustry = recAtEnd.primary === 'local'
     return (
       <div className="wizard">
         <div className="progress" role="progressbar" aria-valuemin={1} aria-valuemax={totalSteps} aria-valuenow={totalSteps} aria-label={ui.wizard.finalStep}>
@@ -88,6 +91,19 @@ export function Wizard() {
           placeholder={ui.wizard.topicPlaceholder}
           onChange={(event) => setTopicNote(event.target.value)}
         />
+        {showIndustry && (
+          <label className="field wizard__industry">
+            <span className="field-label">{ui.wizard.industryLabel}</span>
+            <select className="select select--wide" value={industry} onChange={(event) => setIndustry(event.target.value)}>
+              {(['restaurant', 'beauty', 'retail', 'repair'] as const).map((key) => (
+                <option key={key} value={key}>
+                  {ui.wizard.industries[key]}
+                </option>
+              ))}
+            </select>
+            <span className="hint">{ui.wizard.industryHelp}</span>
+          </label>
+        )}
         <div className="wizard__foot">
           <button type="button" className="btn btn--ghost" onClick={() => setStep((s) => Math.max(0, s - 1))}>
             ← {ui.wizard.back}

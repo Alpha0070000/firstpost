@@ -3,6 +3,7 @@ import type { ReviewEntry, ReviewMetrics, VariableKey } from './types'
 export type DiagnosisKey =
   | 'small-sample'
   | 'hook'
+  | 'footfall'
   | 'packaging'
   | 'value'
   | 'reference'
@@ -10,7 +11,7 @@ export type DiagnosisKey =
   | 'questions'
   | 'steady'
 
-export const DIAGNOSIS_KEYS: DiagnosisKey[] = ['small-sample', 'hook', 'packaging', 'value', 'reference', 'identity', 'questions', 'steady']
+export const DIAGNOSIS_KEYS: DiagnosisKey[] = ['small-sample', 'hook', 'footfall', 'packaging', 'value', 'reference', 'identity', 'questions', 'steady']
 export const VARIABLE_KEYS: VariableKey[] = ['hook', 'packaging', 'topic', 'takeaway', 'cta', 'series', 'length', 'none']
 
 /** Minimum views before a rule-based read of the numbers is meaningful. */
@@ -62,6 +63,9 @@ export function diagnose(entry: ReviewEntry, historyBefore: ReviewEntry[]): Diag
     suggestedVariable = 'none'
   } else if (m.completion !== null && m.completion < 25) {
     key = 'hook'
+    suggestedVariable = 'hook'
+  } else if ((m.redemptions != null || m.visits != null) && (m.redemptions ?? 0) + (m.visits ?? 0) === 0) {
+    key = 'footfall'
     suggestedVariable = 'hook'
   } else if (baseline !== null && baseline >= MIN_VIEWS_TO_JUDGE && views < baseline * 0.6) {
     key = 'packaging'

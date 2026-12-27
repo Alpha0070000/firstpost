@@ -9,5 +9,13 @@
     "build": "npm run build",
     "output_directory": "dist"
   },
+  "backend": {
+    "auth": {
+      "appName": "FirstPost",
+      "emailAndPassword": {
+        "enabled": true
+      }
+    }
+  },
   "spa_fallback": "/index.html"
 }

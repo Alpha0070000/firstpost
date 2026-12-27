@@ -219,4 +219,52 @@ export const STARTERS: Record<TrackId, Record<Locale, PackStarter>> = {
       cover: { main: '{short}', sub: 'AI 出镜的诚实推荐', corner: 'AI 出镜 · 第 01 条' },
     },
   },
+  local: {
+    en: {
+      defaultTopic: 'a signature dish or service',
+      topic: {
+        title: 'The {topic} neighbours keep asking about',
+        who: 'People who live or work within a 15-minute walk of the shop',
+        why: 'A clear look at one item, its real price and how to find the shop.',
+        angle: 'Storefront sign → the item in the making → price on screen → how to get here.',
+      },
+      backups: [
+        { title: 'What is new at the shop this week: {topic}', angle: 'One new or seasonal item, told in 20 seconds.' },
+        { title: 'Behind the counter: how {topic} is made', angle: 'Three shots of the process, then the price and address.' },
+      ],
+      titles: ['This week at [shop name]: {topic}', 'A 30-second look at {topic} — and what it really costs', 'Why neighbours walk in for {topic} (price on screen)'],
+      lines: [
+        { role: 'hook', text: 'This [shop type] in [neighborhood] is known for one thing: {topic}.', shotSize: 'Wide', visual: 'Storefront sign and shop name clearly in frame', subtitle: '[shop name]' },
+        { role: 'problem', text: 'Most people walk past because they cannot tell what is good here — so here is the one thing to order.', shotSize: 'Close-up', visual: 'The {topic} being made or sitting on the counter', subtitle: 'one thing to order' },
+        { role: 'point', text: '[What it is, what is in it, how long it takes — one real sentence from your menu.]', shotSize: 'Medium', visual: 'Hands making, plating or handing it over', subtitle: 'made here' },
+        { role: 'point', text: "It costs [real price] — and today's offer is [only if live: delete this half otherwise].", shotSize: 'Close-up', visual: 'Price card on screen next to the item; group-buy badge only if live', subtitle: '[price]' },
+        { role: 'turn', text: 'We are at [street or landmark], open [hours]. Look for [landmark]; the door is right next to it.', shotSize: 'Wide', visual: 'Walk from the landmark to the door, or a map pin on screen', subtitle: 'how to find us' },
+        { role: 'close', text: 'Come by today — and tell us what to show next.', shotSize: 'Close-up', visual: 'Staff wave or the item on the counter; end card with the address', subtitle: 'see you today' },
+      ],
+      cover: { main: '{short}', sub: 'Storefront, item and price in 30 seconds', corner: 'Today at the shop' },
+    },
+    zh: {
+      defaultTopic: '一道招牌产品或服务',
+      topic: {
+        title: '邻居们常问的{topic}',
+        who: '住在店里步行 15 分钟以内的人',
+        why: '看清一样东西、真实的价格，以及怎么找到这家店。',
+        angle: '门头招牌 → 产品制作 → 价格上屏 → 怎么来。',
+      },
+      backups: [
+        { title: '店里这周有什么新的：{topic}', angle: '一个新或当季的东西，20 秒讲完。' },
+        { title: '后厨或柜台后面：{topic}是怎么做出来的', angle: '三个过程镜头，再给价格和地址。' },
+      ],
+      titles: ['这周店里有什么：{topic}', '30 秒看看{topic}——以及它真实的价格', '邻居愿意进店的那一样：{topic}（价格上屏）'],
+      lines: [
+        { role: 'hook', text: '这家 [街区] 的 [店型]，最有名的就是 {topic}。', shotSize: '远景', visual: '门头招牌和店名完整入镜', subtitle: '【店名】' },
+        { role: 'problem', text: '路过的人常常看不出这家店好在哪——所以今天只说一样最该点的。', shotSize: '特写', visual: '{topic} 正在制作或刚上桌的样子', subtitle: '只讲一样' },
+        { role: 'point', text: '【这是什么、里面有什么、要等多久——从你的菜单里抄一句真话。】', shotSize: '中景', visual: '制作、装盘或递到手里的过程', subtitle: '店里现做' },
+        { role: 'point', text: '价格是【真实价格】——今天的活动只有【真的在线才写，否则删掉这半句】。', shotSize: '特写', visual: '价格卡打在画面上，旁边是产品；团购角标只在活动真实在线时出现', subtitle: '【价格】' },
+        { role: 'turn', text: '店在【街道或地标】附近，营业时间【几点到几点】。看到【地标】就往旁边走。', shotSize: '远景', visual: '从地标走到门口，或屏幕上的地图定位', subtitle: '怎么找到我们' },
+        { role: 'close', text: '今天顺路过来看看——下一条想让我们拍什么，留言告诉我。', shotSize: '特写', visual: '店员挥手或柜台上的产品；片尾卡写地址', subtitle: '今天见' },
+      ],
+      cover: { main: '{short}', sub: '门头、产品和价格，30 秒看完', corner: '今天就到店' },
+    },
+  },
 }

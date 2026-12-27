@@ -100,7 +100,7 @@ describe('shelfStats on example projects', () => {
 
   it('every seeded example item classifies to the lane it was declared with', () => {
     for (const locale of ['en', 'zh'] as const) {
-      for (const track of ['editing', 'wechat', 'comic', 'persona'] as const) {
+      for (const track of ['editing', 'wechat', 'comic', 'persona', 'local'] as const) {
         const project = buildExampleProject(track, locale)
         for (const item of project.shelf) {
           const guessed = classifySaved(`${item.title} ${item.note}`)
@@ -108,6 +108,16 @@ describe('shelfStats on example projects', () => {
           expect(item.day).toBe(guessed.day)
         }
       }
+    }
+  })
+
+  it('local example: 5 saved items, 2 turned into actions, gaps are positioning, benchmarks, script and making', () => {
+    for (const locale of ['en', 'zh'] as const) {
+      const project = buildExampleProject('local', locale)
+      const stats = shelfStats(project.shelf, project.trackId)
+      expect(stats.total).toBe(5)
+      expect(stats.done).toBe(2)
+      expect(stats.gaps).toEqual(['positioning', 'benchmarks', 'script', 'making'])
     }
   })
 

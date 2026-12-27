@@ -10,15 +10,22 @@ import { Plan } from './pages/Plan'
 import { Shelf } from './pages/Shelf'
 import { Pack } from './pages/Pack'
 import { Review } from './pages/Review'
+import { Playbooks } from './pages/Playbooks'
+import { Pricing } from './pages/Pricing'
+import { SharedView } from './pages/SharedView'
 import { About } from './pages/About'
 
-const NAV: { route: Route; href: string }[] = [
+type NavRoute = Exclude<Route, 'share'>
+
+const NAV: { route: NavRoute; href: string }[] = [
   { route: 'home', href: '#/' },
   { route: 'wizard', href: '#/wizard' },
   { route: 'plan', href: '#/plan' },
   { route: 'shelf', href: '#/shelf' },
   { route: 'pack', href: '#/pack' },
   { route: 'review', href: '#/review' },
+  { route: 'playbooks', href: '#/playbooks' },
+  { route: 'pricing', href: '#/pricing' },
   { route: 'about', href: '#/about' },
 ]
 
@@ -37,8 +44,10 @@ function Shell() {
   useEffect(() => {
     if (route === 'home') {
       document.title = lang === 'zh' ? 'FirstPost — 收藏夹不是行动计划。今天就是第 1 天。' : 'FirstPost — Your saved tutorials are not a plan'
+    } else if (route === 'share') {
+      document.title = lang === 'zh' ? '共享的只读计划 · FirstPost' : 'Shared plan · FirstPost'
     } else {
-      document.title = `${ui.nav[route]} · FirstPost`
+      document.title = `${ui.nav[route as keyof typeof ui.nav]} · FirstPost`
     }
   }, [route, lang, ui])
 
@@ -93,6 +102,9 @@ function Shell() {
         {route === 'shelf' && <Shelf />}
         {route === 'pack' && <Pack />}
         {route === 'review' && <Review />}
+        {route === 'playbooks' && <Playbooks />}
+        {route === 'pricing' && <Pricing />}
+        {route === 'share' && <SharedView />}
         {route === 'about' && <About />}
       </main>
 

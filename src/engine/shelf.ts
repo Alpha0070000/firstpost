@@ -85,6 +85,7 @@ export const TRACK_LANES: Record<TrackId, ShelfLane[]> = {
   wechat: ['positioning', 'benchmarks', 'topic', 'script', 'packaging', 'publishing', 'review'],
   comic: ['positioning', 'benchmarks', 'topic', 'script', 'storyboard', 'making', 'packaging', 'publishing', 'review'],
   persona: ['positioning', 'benchmarks', 'topic', 'script', 'storyboard', 'making', 'packaging', 'publishing', 'review'],
+  local: ['positioning', 'benchmarks', 'topic', 'script', 'storyboard', 'making', 'packaging', 'publishing', 'review'],
 }
 
 export function classifySaved(text: string): { lane: ShelfLane; day: number } {

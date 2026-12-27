@@ -57,6 +57,13 @@ const SHELF_SEEDS: Record<Locale, Record<TrackId, ShelfSeed[]>> = {
       { title: 'Pick a product idea you actually use', lane: 'topic' },
       { title: 'Reading follows and saves on your first pick', lane: 'review' },
     ],
+    local: [
+      { title: 'Cover and first-frame checklist for a shop video', note: 'we used the door sign as frame one', lane: 'packaging', done: true },
+      { title: 'Our first shot: the storefront sign, filmed steady', note: '12 seconds, natural light', lane: 'storyboard', done: true },
+      { title: 'How to choose one signature item as your topic', lane: 'topic' },
+      { title: 'Platform rules for group-buy and paid promotions', lane: 'publishing' },
+      { title: 'How to read views, redemptions and visits after 24 hours', lane: 'review' },
+    ],
   },
   zh: {
     editing: [
@@ -90,6 +97,13 @@ const SHELF_SEEDS: Record<Locale, Record<TrackId, ShelfSeed[]>> = {
       { title: '怎么挑一个自己真在用的商品当选题', lane: 'topic' },
       { title: '第一条推荐的关注和收藏数据怎么看', lane: 'review' },
     ],
+    local: [
+      { title: '门店视频的封面和第一帧清单', note: '第一帧就用了门头招牌', lane: 'packaging', done: true },
+      { title: '第一个镜头：稳稳拍下门头招牌', note: '12 秒，自然光', lane: 'storyboard', done: true },
+      { title: '怎么选一道招牌产品当选题', lane: 'topic' },
+      { title: '平台规则：团购和付费推广要怎么标注', lane: 'publishing' },
+      { title: '发出去 24 小时，看播放、团购核销和到店数据', lane: 'review' },
+    ],
   },
 }
 
@@ -112,6 +126,10 @@ const REVIEW_SEEDS: Record<Locale, Record<TrackId, ReviewSeed[]>> = {
       { label: 'Pick #1 — The desk lamp', metrics: { views: 410, likes: 12, saves: 9, comments: 3, follows: 1, completion: 39 }, nextVariable: 'takeaway' },
       { label: 'Pick #2 — The clip-on fan', metrics: { views: 300, likes: 5, saves: 3, comments: 1, follows: 0, completion: 19 }, nextVariable: 'hook' },
     ],
+    local: [
+      { label: 'Video #1 — This week at our noodle shop', metrics: { views: 380, likes: 22, saves: 14, comments: 9, follows: 4, completion: 41, redemptions: 3, visits: 2 }, nextVariable: 'takeaway' },
+      { label: 'Video #2 — The braised beef noodles, 30 seconds', metrics: { views: 900, likes: 30, saves: 12, comments: 25, follows: 6, completion: 36, redemptions: 0, visits: 0 }, nextVariable: 'hook' },
+    ],
   },
   zh: {
     editing: [
@@ -131,6 +149,10 @@ const REVIEW_SEEDS: Record<Locale, Record<TrackId, ReviewSeed[]>> = {
       { label: '第 1 条——让我不再开吸顶灯的台灯', metrics: { views: 410, likes: 12, saves: 9, comments: 3, follows: 1, completion: 39 }, nextVariable: 'takeaway' },
       { label: '第 2 条——比笔记本还安静的夹扇', metrics: { views: 300, likes: 5, saves: 3, comments: 1, follows: 0, completion: 19 }, nextVariable: 'hook' },
     ],
+    local: [
+      { label: '第 1 条——这周店里有什么：红烧牛肉面', metrics: { views: 380, likes: 22, saves: 14, comments: 9, follows: 4, completion: 41, redemptions: 3, visits: 2 }, nextVariable: 'takeaway' },
+      { label: '第 2 条——30 秒看看这碗红烧牛肉面', metrics: { views: 900, likes: 30, saves: 12, comments: 25, follows: 6, completion: 36, redemptions: 0, visits: 0 }, nextVariable: 'hook' },
+    ],
   },
 }
 
@@ -139,6 +161,7 @@ function makeProject(trackId: TrackId, locale: Locale, seed: ExampleSeed): Proje
   return {
     id: `example-${trackId}-${locale}`,
     trackId,
+    industry: trackId === 'local' ? 'restaurant' : null,
     createdAt: '2026-12-27T00:00:00.000Z',
     updatedAt: '2026-12-27T00:00:00.000Z',
     answers: seed.answers,
@@ -484,9 +507,85 @@ const PERSONA_ZH: ExampleSeed = {
   checklistDone: [true, true, true, true, true, false],
 }
 
+const LOCAL_EN: ExampleSeed = {
+  answers: { time: 'medium', face: 'face', tools: 'phone', format: 'promo', goal: 'customers', streak: 'yes', refs: 'yes' },
+  topicNote: 'the braised beef noodles my neighbours order',
+  positioning: 'I show neighbours on our street what is on at our noodle shop today — the dish, the real price and how to find us.',
+  checks: DONE_6,
+  pack: {
+    anchor: [
+      { label: 'Store & one item', value: 'Our noodle shop · the braised beef noodles · one reason to visit this week' },
+      { label: 'Signature shots', value: 'Red storefront sign first, then the noodles pulled and the bowl served' },
+      { label: 'Where & when', value: '12 Market Lane · open 10:30–21:00 · look for the green awning next to the pharmacy' },
+      { label: 'Disclosure', value: 'This week’s group-buy voucher is a paid promotion and is labelled; no promises about queues' },
+    ],
+    topic: {
+      title: 'The braised beef noodles neighbours keep asking about',
+      who: 'People who live or work within a 15-minute walk of the shop',
+      why: 'A clear look at one bowl, its real price and how to find the shop.',
+      angle: 'Storefront sign → noodles pulled → price on screen → how to get here.',
+    },
+    backups: [
+      { title: 'What is new this week: the winter radish side', angle: 'One seasonal side, told in 20 seconds.' },
+      { title: 'Behind the counter: how the broth is made before opening', angle: 'Three shots of the process, then the price and address.' },
+    ],
+    titles: [
+      'This week at our noodle shop: the braised beef noodles',
+      'A 30-second look at our braised beef noodles — and what they really cost',
+      'Why neighbours walk in for the braised beef noodles (price on screen)',
+    ],
+    lines: [
+      { id: 'l1', role: 'hook', text: 'One bowl keeps our street coming back.', shotSize: 'Wide', visual: 'Red storefront sign and shop name clearly in frame', subtitle: 'our noodle shop' },
+      { id: 'l2', role: 'problem', text: 'It is the braised beef noodles — and most people walk past without knowing why. Here is the one bowl to order.', shotSize: 'Close-up', visual: 'The noodles being pulled and the bowl on the counter', subtitle: 'one bowl' },
+      { id: 'l3', role: 'point', text: 'Slow-braised beef, hand-pulled noodles and a clear broth. Made to order in about six minutes, every morning from scratch.', shotSize: 'Medium', visual: 'Hands pulling noodles and handing over the bowl', subtitle: 'made here · ~6 min' },
+      { id: 'l4', role: 'point', text: 'It costs twenty-two yuan. Today the group-buy voucher is eighteen yuan for the same bowl. Show the code at the counter.', shotSize: 'Close-up', visual: 'Price card on screen next to the bowl; group-buy badge', subtitle: '22 → 18 with voucher' },
+      { id: 'l5', role: 'turn', text: 'We are at twelve Market Lane, open ten-thirty to nine every day. Look for the green awning next to the pharmacy — the door is right beside it.', shotSize: 'Wide', visual: 'Walk from the pharmacy to the door, or a map pin on screen', subtitle: '12 Market Lane' },
+      { id: 'l6', role: 'close', text: 'Come by today — and tell us what to show next.', shotSize: 'Close-up', visual: 'Staff wave; end card with the address', subtitle: 'see you today' },
+    ],
+    cover: { main: 'The braised beef noodles', sub: 'Noodles, real price and how to find us — 30 seconds', corner: 'Today at the shop' },
+  },
+  checklistDone: [true, true, true, true, true, false],
+}
+
+const LOCAL_ZH: ExampleSeed = {
+  answers: { time: 'medium', face: 'face', tools: 'phone', format: 'promo', goal: 'customers', streak: 'yes', refs: 'yes' },
+  topicNote: '邻居常点的红烧牛肉面',
+  positioning: '我给这条街的街坊看看我们面馆今天有什么——这碗面、真实的价格，以及怎么找到我们。',
+  checks: DONE_6,
+  pack: {
+    anchor: [
+      { label: '一家店、一个主打', value: '我们面馆 · 红烧牛肉面 · 这周到店的一个理由' },
+      { label: '固定镜头', value: '先拍红色门头招牌，再拍拉面出锅和端上桌' },
+      { label: '位置与时间', value: '集市路 12 号 · 10:30–21:00 · 药房旁边的绿色雨棚' },
+      { label: '标注', value: '本周团购券是付费推广，已标注；不承诺排队' },
+    ],
+    topic: {
+      title: '邻居们常问的那碗红烧牛肉面',
+      who: '住在店里步行 15 分钟以内的街坊',
+      why: '看清一碗面、真实的价格，以及怎么找到这家店。',
+      angle: '门头招牌 → 拉面出锅 → 价格上屏 → 怎么来。',
+    },
+    backups: [
+      { title: '这周店里有什么新的：冬天限定萝卜小菜', angle: '一个当季小菜，20 秒讲完。' },
+      { title: '后厨揭秘：每天开门前的汤是怎么熬的', angle: '三个过程镜头，再给价格和地址。' },
+    ],
+    titles: ['这周店里有什么：红烧牛肉面', '30 秒看看这碗红烧牛肉面——以及它真实的价格', '邻居愿意进店的那一碗红烧牛肉面（价格上屏）'],
+    lines: [
+      { id: 'l1', role: 'hook', text: '这条街的回头客，都为这一碗面。', shotSize: '远景', visual: '红色门头招牌和店名完整入镜', subtitle: '我们的面馆' },
+      { id: 'l2', role: 'problem', text: '就是这碗红烧牛肉面——很多人路过，却不知道它好在哪。今天只说这一碗。我们每天开门就开始熬汤。', shotSize: '特写', visual: '拉面出锅、浇上牛肉汤的画面', subtitle: '只讲一碗' },
+      { id: 'l3', role: 'point', text: '牛肉提前一晚慢炖，面条现点现拉，清汤现舀。点单现做，大概等六分钟，每天从开门忙到打烊。', shotSize: '中景', visual: '后厨拉面、装碗、递到手里的过程', subtitle: '现做 · 约 6 分钟' },
+      { id: 'l4', role: 'point', text: '一碗二十二块。今天柜台上的团购券十八块，同款一碗。到店把券码给前台看一眼就行。活动只到这周日。', shotSize: '特写', visual: '价格卡打在画面上，旁边是面碗和团购角标', subtitle: '22 元 → 团购券 18 元' },
+      { id: 'l5', role: 'turn', text: '店在集市路 12 号，每天上午十点半到晚上九点。看到药房旁边的绿色雨棚，门就在它右手边。门口有停车位，公交站就在马路对面。', shotSize: '远景', visual: '从药房走到门口，或屏幕上的地图定位', subtitle: '集市路 12 号' },
+      { id: 'l6', role: 'close', text: '今天顺路过来看看——下一条想让我们拍什么，留言告诉我。', shotSize: '特写', visual: '店员挥手或柜台上的面；片尾卡写地址', subtitle: '今天见' },
+    ],
+    cover: { main: '红烧牛肉面', sub: '门头、价格和怎么找到我们，30 秒看完', corner: '今天就到店' },
+  },
+  checklistDone: [true, true, true, true, true, false],
+}
+
 const SEEDS: Record<Locale, Record<TrackId, ExampleSeed>> = {
-  en: { editing: EDITING_EN, wechat: WECHAT_EN, comic: COMIC_EN, persona: PERSONA_EN },
-  zh: { editing: EDITING_ZH, wechat: WECHAT_ZH, comic: COMIC_ZH, persona: PERSONA_ZH },
+  en: { editing: EDITING_EN, wechat: WECHAT_EN, comic: COMIC_EN, persona: PERSONA_EN, local: LOCAL_EN },
+  zh: { editing: EDITING_ZH, wechat: WECHAT_ZH, comic: COMIC_ZH, persona: PERSONA_ZH, local: LOCAL_ZH },
 }
 
 export function buildExampleProject(trackId: TrackId, locale: Locale): Project {

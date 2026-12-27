@@ -8,6 +8,7 @@ import { defaultRunway, planProgress, runwayPublished, stepKey } from '../engine
 import { buildExampleProject } from '../examples'
 import { sanitizeImportedProject } from '../engine/project'
 import { itemsForDay } from '../engine/shelf'
+import { SyncShareCard } from '../components/SyncShareCard'
 import { formatTemplate } from '../i18n/ui'
 
 export function Plan() {
@@ -316,6 +317,8 @@ export function Plan() {
           })}
         </ol>
       </section>
+
+      <SyncShareCard />
 
       <footer className="plan-foot">
         <div className="plan-foot__row">

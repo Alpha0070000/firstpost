@@ -54,12 +54,13 @@ describe('pack totals and hook', () => {
     expect(hookSeconds(example, 'zh')).toBeLessThanOrEqual(3)
   })
 
-  it('measures article length for the WeChat example', () => {
-    const example = buildExampleProject('wechat', 'en')
-    const totals = packTotals(example, 'en')
-    expect(totals.total).toBeGreaterThan(100)
-    expect(totals.targetRange).toBe('250–500')
-    expect(['short', 'in']).toContain(totals.status)
+  it('keeps the WeChat examples inside their length targets', () => {
+    for (const locale of ['en', 'zh'] as const) {
+      const example = buildExampleProject('wechat', locale)
+      const totals = packTotals(example, locale)
+      expect(totals.status).toBe('in')
+      expect(totals.total).toBeGreaterThan(locale === 'zh' ? 1500 : 250)
+    }
   })
 })
 

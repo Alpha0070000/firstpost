@@ -1,0 +1,16 @@
+# 2026-12-27 23:16:00      aws amplifygen3 deploy   # M4 wizard count fix + docs
+Deploying to App "firstpost"
+¡ú Uploading files
+OK Files uploaded in 7.0s
+
+DeploymentID pqw73nqig7 created in Environment preview!
+  Visit:    https://preview-toob--firstpost.amplify.app
+  Monitor:  https://ap-southeast-2.console.aws.amazon.com/amplifygen3/apps/firstpost/deployments/preview/pqw73nqig7
+  ¡ú Queued...
+  ¡ú In progress...
+  OK Built in 2.5s
+  OK Deployed in 1.7s
+  OK Deployment succeeded! (6.2s)
+OK https://preview-toob--firstpost.amplify.app answers 200 after 1s
+The change reaches all visitors in about 5 to 10 seconds.
+EXIT=0

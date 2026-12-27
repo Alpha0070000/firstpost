@@ -142,4 +142,7 @@ The user reviewed the M2 change list and replied **“同意 deploy -e productio
 | Submission checklist | `docs/SUBMISSION_CHECKLIST.md` — every required item with status, links to paste into Builder Center, submission-day verification, owner per action, facts, contingency. |
 | Checks | oxlint clean · 91 tests · `tsc -b` strict + build OK (JS 416.25 kB / 136.09 kB gzip, CSS 25 kB) |
 
-<!-- M4 deploy entries appended below -->
+| 12-27 23:16 | Preview deploy (M4) | `aws amplifygen3 deploy` after lint / 91 tests / build | **DeploymentID `pqw73nqig7`** (active on preview) — Built 2.5s, Deployed 1.7s, succeeded in 6.2s; `answers 200 after 1s`. JS `/assets/index-CnysUKe2.js`. `docs/evidence/amplify-deploy-preview-m4.txt` |
+| 12-27 23:16 | Preview verification | curl 200; ego-browser on the preview wizard → progress reads **“Question 1 of 7”** (was “of 8”). Production still serves the previous build (`wt3xxd29ob`, “of 8”) — a production deploy of this fix is listed for the user’s approval. | — |
+
+

@@ -1,0 +1,98 @@
+export type Locale = 'en' | 'zh'
+
+export type TrackId = 'editing' | 'comic' | 'wechat' | 'persona'
+
+export type TimeAnswer = 'short' | 'medium' | 'long'
+export type FaceAnswer = 'face' | 'voice' | 'none'
+export type ToolsAnswer = 'phone' | 'editor' | 'ai' | 'writing'
+export type FormatAnswer = 'short' | 'comic' | 'article' | 'unsure'
+export type GoalAnswer = 'portfolio' | 'service' | 'affiliate' | 'trust' | 'unsure'
+export type StreakAnswer = 'yes' | 'unsure'
+export type RefsAnswer = 'yes' | 'notyet'
+
+export interface Answers {
+  time: TimeAnswer
+  face: FaceAnswer
+  tools: ToolsAnswer
+  format: FormatAnswer
+  goal: GoalAnswer
+  streak: StreakAnswer
+  refs: RefsAnswer
+}
+
+export const DEFAULT_ANSWERS: Answers = {
+  time: 'medium',
+  face: 'voice',
+  tools: 'editor',
+  format: 'unsure',
+  goal: 'unsure',
+  streak: 'yes',
+  refs: 'notyet',
+}
+
+export type Role = 'hook' | 'problem' | 'context' | 'point' | 'turn' | 'close'
+
+export interface PackLine {
+  id: string
+  role: Role
+  /** Spoken line for video tracks; section draft for the article track. */
+  text: string
+  /** Video tracks only. */
+  shotSize?: string
+  visual?: string
+  subtitle?: string
+  /** Article track only. */
+  heading?: string
+}
+
+export interface AnchorField {
+  label: string
+  value: string
+}
+
+export interface TopicCard {
+  title: string
+  who: string
+  why: string
+  angle: string
+}
+
+export interface BackupTopic {
+  title: string
+  angle: string
+}
+
+export interface ChecklistItem {
+  id: string
+  text: string
+  done: boolean
+}
+
+export interface Pack {
+  anchor: AnchorField[]
+  topic: TopicCard
+  backups: BackupTopic[]
+  titles: string[]
+  lines: PackLine[]
+  cover: { main: string; sub: string; corner: string }
+  checklist: ChecklistItem[]
+}
+
+export interface Project {
+  id: string
+  trackId: TrackId
+  createdAt: string
+  updatedAt: string
+  answers: Answers
+  topicNote: string
+  positioning: string
+  checks: Record<string, boolean>
+  pack: Pack
+  isExample?: boolean
+}
+
+export const TRACK_ORDER: TrackId[] = ['editing', 'wechat', 'comic', 'persona']
+
+export function isVideoTrack(trackId: TrackId): boolean {
+  return trackId !== 'wechat'
+}

@@ -42,4 +42,19 @@ Goal: proposal approved; evidence hardened; project scaffolded; empty shell on `
   WeChat articles go deep; AI comic shorts and virtual persona picks stay light in v1.
 - Public repo + MIT. Demo video on YouTube (public). Internal deadline 2027-01-14 15:59 UTC+8.
 
-<!-- M1 entries appended below -->
+## M1 — Core loop (2026-12-28, UTC+8)
+
+Goal: wizard → 7-day plan → first content pack → finished example projects, live on `preview`.
+Scope priority from the user: wizard, plan, pack and example ship first; editing explainers and
+WeChat articles go deep; AI comic shorts and virtual persona picks stay light. Saved shelf, copy
+linter, review page, agent handoff export and the 10-post runway are deferred.
+
+| Step | Detail | Check |
+|---|---|---|
+| Content & engine | `src/engine/` (wizard scoring, plan progress, voice-first timing, starter pack builder, Markdown export, project sanitising) + `src/templates/` (4 tracks × en/zh: meta, 7-day plans, starter scripts, checklists) + `src/examples/` (4 synthetic finished examples × en/zh) + `src/i18n/ui.ts` | `tsc -b` strict, `oxlint` clean |
+| UI | `src/pages/` Home, Wizard, Plan, Pack, About; hash router; localStorage `firstpost:v1` with probe + memory fallback; JSON export/import; copy & download Markdown | Build OK — `dist` 353 kB JS (116 kB gzip), 18 kB CSS |
+| Tests | Vitest: `timing.test.ts`, `wizard.test.ts`, `pack.test.ts`, `examples.test.ts` | **4 files, 38 tests passed** |
+| CI | `.github/workflows/ci.yml` — lint, typecheck, test, build on Node 24 (no AWS credentials in CI) | Runs on push |
+| Local browser QA (ego-browser, production build via `vite preview`) | Home (EN + 中文), example plan (Today = Day 3, 6 of 21 steps done), example pack (Total 47.0s, hook under 3s, 15s markers), switch example to WeChat articles (7-part outline, 164 words), full wizard run (7 answers + topic note → Editing explainers, backup WeChat articles) → “Start my Day 1” → My project plan 0 of 21; edited the hook in the pack → total updated 33.0s → 38.5s and the over-3s hook warning appeared; toggled a checklist item; after reload both the edit and the checkbox persisted; 390×844 viewport has no horizontal overflow (scrollWidth 390 = clientWidth 390) | Screenshots in `docs/screenshots/m1-*.png` |
+
+<!-- M1 deploy entries appended below -->

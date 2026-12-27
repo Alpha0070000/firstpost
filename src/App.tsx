@@ -1,61 +1,89 @@
+import { useEffect } from 'react'
 import './App.css'
+import { StoreProvider } from './state/store'
+import { useStore } from './state/context'
+import { useHashRoute } from './state/router'
+import type { Route } from './state/router'
+import { Home } from './pages/Home'
+import { Wizard } from './pages/Wizard'
+import { Plan } from './pages/Plan'
+import { Pack } from './pages/Pack'
+import { About } from './pages/About'
 
-function App() {
+const NAV: { route: Route; href: string }[] = [
+  { route: 'home', href: '#/' },
+  { route: 'wizard', href: '#/wizard' },
+  { route: 'plan', href: '#/plan' },
+  { route: 'pack', href: '#/pack' },
+  { route: 'about', href: '#/about' },
+]
+
+function Shell() {
+  const { lang, ui, dispatch, storageOk } = useStore()
+  const route = useHashRoute()
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [route])
+
+  useEffect(() => {
+    document.documentElement.lang = ui.htmlLang
+  }, [ui.htmlLang])
+
   return (
-    <main className="shell">
-      <header className="shell__top">
-        <span className="shell__brand">FirstPost</span>
-        <span className="shell__badge">M0 · shell deployed</span>
+    <div className="app">
+      <a className="skip-link" href="#main">
+        {lang === 'zh' ? '跳到正文' : 'Skip to content'}
+      </a>
+      <header className="topbar">
+        <a className="brand" href="#/" aria-label={ui.brand}>
+          FirstPost<span className="brand__dot" aria-hidden="true" />
+        </a>
+        <nav className="nav" aria-label="Main">
+          {NAV.map((item) => (
+            <a
+              key={item.route}
+              href={item.href}
+              className={`nav__link${route === item.route ? ' nav__link--active' : ''}`}
+              aria-current={route === item.route ? 'page' : undefined}
+            >
+              {ui.nav[item.route]}
+            </a>
+          ))}
+        </nav>
+        <button
+          type="button"
+          className="btn btn--ghost btn--small lang-btn"
+          title={ui.switchLangTitle}
+          onClick={() => dispatch({ type: 'SET_LANG', lang: lang === 'en' ? 'zh' : 'en' })}
+        >
+          {ui.switchLang}
+        </button>
       </header>
 
-      <section className="hero">
-        <p className="hero__kicker">AWS Amplify Your Ideas · #commercial-potential</p>
-        <h1 className="hero__title">
-          Your saved tutorials are not a plan.
-          <br />
-          <em>This is Day 1.</em>
-        </h1>
-        <p className="hero__lede">
-          FirstPost is a workbench for new creators who have saved dozens of
-          “how to start” tutorials and still haven’t posted. It turns the saved
-          pile into one concrete step for today, a 7-day launch plan, and a
-          first content pack you can actually shoot, write, or publish.
+      {!storageOk && (
+        <p className="storage-warning" role="alert">
+          {ui.storageWarning}
         </p>
-        <div className="hero__roads" aria-label="How FirstPost works">
-          <div className="road">
-            <span className="road__num">1</span>
-            <div>
-              <h2>Pick a lane</h2>
-              <p>Plain-language questions pick one of four tracks and show what it will really take.</p>
-            </div>
-          </div>
-          <div className="road">
-            <span className="road__num">2</span>
-            <div>
-              <h2>Follow 7 days</h2>
-              <p>One 30–60 minute task per day, with a “done when” check. Ten-post runway included.</p>
-            </div>
-          </div>
-          <div className="road">
-            <span className="road__num">3</span>
-            <div>
-              <h2>Ship your first pack</h2>
-              <p>Topic card, three titles, script with timing, shot list, cover copy, and a publish checklist.</p>
-            </div>
-          </div>
-        </div>
-        <p className="hero__note">
-          The working workbench (wizard → 7-day plan → first pack → example
-          project) lands here at M1. No login needed. Runs in your browser.
-        </p>
-      </section>
+      )}
 
-      <footer className="shell__foot">
-        <span>Built with the AWS Amplify Gen 3 skill · deployed with aws amplifygen3</span>
-        <span>ap-southeast-2 · Amplify Basic · $0</span>
-      </footer>
-    </main>
+      <main id="main" className="main">
+        {route === 'home' && <Home />}
+        {route === 'wizard' && <Wizard />}
+        {route === 'plan' && <Plan />}
+        {route === 'pack' && <Pack />}
+        {route === 'about' && <About />}
+      </main>
+
+      <footer className="site-foot">{ui.footer}</footer>
+    </div>
   )
 }
 
-export default App
+export default function App() {
+  return (
+    <StoreProvider>
+      <Shell />
+    </StoreProvider>
+  )
+}

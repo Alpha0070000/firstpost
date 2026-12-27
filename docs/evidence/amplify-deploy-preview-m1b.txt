@@ -1,0 +1,16 @@
+# 2026-12-27 22:36:24      aws amplifygen3 deploy   # M1 core loop (examples expanded)
+Deploying to App "firstpost"
+¡ú Uploading files
+OK Files uploaded in 4.6s
+
+DeploymentID 7uhdwvoxht created in Environment preview!
+  Visit:    https://preview-toob--firstpost.amplify.app
+  Monitor:  https://ap-southeast-2.console.aws.amazon.com/amplifygen3/apps/firstpost/deployments/preview/7uhdwvoxht
+  ¡ú Queued...
+  ¡ú In progress...
+  OK Built in 2.4s
+  OK Deployed in 1.8s
+  OK Deployment succeeded! (6.1s)
+OK https://preview-toob--firstpost.amplify.app answers 200 after 1s
+The change reaches all visitors in about 5 to 10 seconds.
+EXIT=0

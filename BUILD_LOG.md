@@ -57,4 +57,16 @@ linter, review page, agent handoff export and the 10-post runway are deferred.
 | CI | `.github/workflows/ci.yml` — lint, typecheck, test, build on Node 24 (no AWS credentials in CI) | Runs on push |
 | Local browser QA (ego-browser, production build via `vite preview`) | Home (EN + 中文), example plan (Today = Day 3, 6 of 21 steps done), example pack (Total 47.0s, hook under 3s, 15s markers), switch example to WeChat articles (7-part outline, 164 words), full wizard run (7 answers + topic note → Editing explainers, backup WeChat articles) → “Start my Day 1” → My project plan 0 of 21; edited the hook in the pack → total updated 33.0s → 38.5s and the over-3s hook warning appeared; toggled a checklist item; after reload both the edit and the checkbox persisted; 390×844 viewport has no horizontal overflow (scrollWidth 390 = clientWidth 390) | Screenshots in `docs/screenshots/m1-*.png` |
 
-<!-- M1 deploy entries appended below -->
+| 12-27 22:33 | Preview deploy #1 (M1) | `aws amplifygen3 deploy` (`deployment-deploy.md`, default `preview`) | **DeploymentID `m88a3pg8cd`** — Built 4.1s, Deployed 1.7s, succeeded in 8.4s; `answers 200 after 1s`. See `docs/evidence/amplify-deploy-preview-m1.txt` |
+| 12-27 22:36 | Preview deploy #2 (examples expanded) | `aws amplifygen3 deploy` after expanding the WeChat sample drafts to their length targets (EN 449 words, ZH 1,520 characters — both “in range”) | **DeploymentID `7uhdwvoxht`** (active) — Built 2.4s, Deployed 1.8s, succeeded in 6.1s; `answers 200 after 1s`. JS `/assets/index-DjVB7wq1.js`. See `docs/evidence/amplify-deploy-preview-m1b.txt` |
+| 12-27 22:34–22:36 | Live verification on the preview URL | `curl` (200; title; JS asset 200); ego-browser on `https://preview-toob--firstpost.amplify.app`: home → “See a finished example” → plan (Today = Day 3, “6 of 21 steps done”) → pack (**Total 47.0s · target 45–60s**, “Hook is under 3 seconds.”, two 15s boundary markers) → switch example to Virtual persona picks / AI comic shorts / WeChat articles (EN 449 words in range; 中文 1,520 字 in range) → 中文 pack (editing example 合计 45.0 秒, hook ok) → 390×844 mobile home: scrollWidth 390 = clientWidth 390 | Screenshots `docs/screenshots/m1-preview-*.png` |
+| 12-27 22:36 | CI on GitHub | `.github/workflows/ci.yml` ran on both M1 pushes: **success** (lint, typecheck, 38 tests, build; Node 24) | `gh run list`: runs 52123533249, 52123833415 |
+| — | Production | **Not deployed.** `env get --env production` shows no active deployment. Awaiting the user’s review of the preview and an explicit yes for `deploy -e production` (planned at the end of M2). | — |
+
+### M1 notes / open items
+
+- Deferred by scope priority: saved shelf, copy linter, post-publish review page, agent handoff export, 10-post runway, share-link snapshot, `.ics` export.
+- Example projects are editable and their edits persist per language+track in `localStorage` under `firstpost:v1`; “Reset example” restores the shipped copy. A visitor who loaded an older deployment keeps the older example until they reset — the M1 examples were re-verified after clearing the preview origin’s storage.
+- `docs/screenshots/m1-*-local.png` come from `vite preview` on the same production bundle; `m1-preview-*.png` come from the live Amplify preview URL.
+
+<!-- M2 entries appended below -->

@@ -25,4 +25,21 @@ Goal: proposal approved; evidence hardened; project scaffolded; empty shell on `
 | 12-27 22:15 | Shell page | `index.html`, `src/App.tsx`, `src/App.css`, `src/index.css`, `public/favicon.svg` | Branded placeholder: story line + 3-step preview ("M0 · shell deployed") |
 | 12-27 22:16 | Repo + license | MIT `LICENSE`; `.gitignore` extended with `.amplify/`, `.secrets/`, `amplify.local.json`, `.env*` | Public repo `Alpha0070000/firstpost` |
 
-<!-- M0 deploy entries appended below -->
+| 12-27 22:16 | Create Amplify app | `aws amplifygen3 create --name firstpost` (`getting-started.md`) | App `firstpost` created (envs `preview` + `production`); `amplify.jsonc` written with Vite deploy block (`npm ci` / `npm run build` / `dist`); added top-level `"spa_fallback": "/index.html"` (`core-routes.md`). `hello-amplify-gate` untouched. See `docs/evidence/amplify-create.txt` |
+| 12-27 22:16 | Deploy to preview | `aws amplifygen3 deploy` (`deployment-deploy.md`: default target is `preview`) | **DeploymentID `a2w6gt0dsh`** — Built in 3.8s, Deployed in 1.7s, succeeded in 8.2s. **Visit: https://preview-toob--firstpost.amplify.app** · Monitor: `https://ap-southeast-2.console.aws.amazon.com/amplifygen3/apps/firstpost/deployments/preview/a2w6gt0dsh`. See `docs/evidence/amplify-deploy-preview-m0.txt` |
+| 12-27 22:17 | Verify preview | `curl` (200, 733 bytes, title "FirstPost — Your saved tutorials are not a plan"); `/plan` deep link 200 (`spa_fallback` works); JS asset `/assets/index-ssdiApL-.js` 200; ego-browser snapshot + screenshot; `app get` / `env get` | Firewall `Secured by default`; Rollout `Instant`; Permissions `Scoped`; Git branches `None` (no auto-deploy); production not deployed. Screenshot: `docs/screenshots/m0-preview-desktop.png`; state: `docs/evidence/amplify-app-get-m0.txt` |
+| 12-27 22:18 | Push M0 | `git push origin main` | Public repo `Alpha0070000/firstpost`, MIT license, commit `a7e8307` |
+
+### Approved scope and guardrails (user decision, 2026-12-27)
+
+- Plan **C** — static-first; backend is strictly additive. **Conditional pre-approval**: the
+  Amplify Gen 3 backend may be created only after the static version is live on `production`
+  (planned 01-07) and only inside the 01-08 ~ 01-09 timebox; expected cost $0; **no `anon`
+  writes**; if any condition is not met, do not build it. Cloud-only workflow — no Docker.
+- Every `aws amplifygen3 deploy -e production` needs a change list and the user's explicit yes first.
+- Scope priority: wizard → 7-day plan → first content pack → example project ship first;
+  saved shelf / linter / review / agent handoff pack come after. Editing explainers and
+  WeChat articles go deep; AI comic shorts and virtual persona picks stay light in v1.
+- Public repo + MIT. Demo video on YouTube (public). Internal deadline 2027-01-14 15:59 UTC+8.
+
+<!-- M1 entries appended below -->

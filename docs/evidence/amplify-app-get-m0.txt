@@ -1,0 +1,17 @@
+# 2026-12-27 22:17:49      aws amplifygen3 app get --app firstpost
+App overview
+  App name:         firstpost
+  ARN:              arn:aws:amplifygen3:ap-southeast-2:ACCOUNT_ID_REDACTED:app/firstpost
+  Install command:  npm ci
+  Build command:    npm run build
+  Output dir:       dist
+  CreatedAt:        2026-12-27 22:16 UTC+08:00
+  UpdatedAt:        2026-12-27 22:16 UTC+08:00
+
+Security
+  Firewall:  Secured by default
+
+Environments
+  NAME        TYPE        URL
+  preview     PREVIEW     https://preview-toob--firstpost.amplify.app
+  production  PRODUCTION  -

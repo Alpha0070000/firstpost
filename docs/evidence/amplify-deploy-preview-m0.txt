@@ -1,0 +1,21 @@
+# 2026-12-27 22:16:46      (cwd: firstpost)  aws amplifygen3 deploy
+Deploying to App "firstpost"
+¡ú Uploading files
+OK Files uploaded in 2.3s
+
+DeploymentID a2w6gt0dsh created in Environment preview!
+  Visit:    URL Pending
+  Monitor:  https://ap-southeast-2.console.aws.amazon.com/amplifygen3/apps/firstpost/deployments/preview/a2w6gt0dsh
+The deployment URL will be shown once the deployment completes.
+  ¡ú Queued...
+  ¡ú In progress...
+  OK Built in 3.8s
+  OK Deployed in 1.7s
+  OK Deployment succeeded! (8.2s)
+
+DeploymentID a2w6gt0dsh created in Environment preview!
+  Visit:    https://preview-toob--firstpost.amplify.app
+  Monitor:  https://ap-southeast-2.console.aws.amazon.com/amplifygen3/apps/firstpost/deployments/preview/a2w6gt0dsh
+A new URL can take up to a minute to reach every edge location, so the first visitors may see intermittent errors. No action is needed.
+OK https://preview-toob--firstpost.amplify.app answers 200 after 3s
+EXIT=0

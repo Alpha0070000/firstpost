@@ -1,0 +1,15 @@
+# 2026-12-27 23:02:48      aws amplifygen3 deploy   # M2 polish: a11y + copy + runway
+Deploying to App "firstpost"
+¡ú Uploading files
+OK Files uploaded in 4.3s
+
+DeploymentID qo3srukmzb created in Environment preview!
+  Visit:    https://preview-toob--firstpost.amplify.app
+  Monitor:  https://ap-southeast-2.console.aws.amazon.com/amplifygen3/apps/firstpost/deployments/preview/qo3srukmzb
+  ¡ú In progress...
+  OK Built in 2.6s
+  OK Deployed in 1.4s
+  OK Deployment succeeded! (6.1s)
+OK https://preview-toob--firstpost.amplify.app answers 200 after 2s
+The change reaches all visitors in about 5 to 10 seconds.
+EXIT=0

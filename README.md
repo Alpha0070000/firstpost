@@ -8,8 +8,9 @@ for today, a 7-day launch plan, and a first content pack you can actually shoot,
 write, or publish.
 
 > Entry for **AWS Amplify Your Ideas** hackathon — category `#commercial-potential`.
-> Status: **M2** — polished, accessible, full local-first loop live on the preview URL.
-> No login, no server, no AI API. Everything runs in your browser.
+> Status: **M2** — live at **https://firstpost.amplify.app** (Amplify Gen 3 production;
+> preview: https://preview-toob--firstpost.amplify.app). No login, no server, no AI API.
+> Everything runs in your browser.
 
 ## What works today
 

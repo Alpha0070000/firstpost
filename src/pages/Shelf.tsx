@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { useStore } from '../state/context'
+import { exampleKey, useStore } from '../state/context'
 import { navigate } from '../state/router'
 import { TRACK_ORDER } from '../engine/types'
 import type { ShelfLane } from '../engine/types'
@@ -96,7 +96,7 @@ export function Shelf() {
               type="button"
               className="btn btn--ghost btn--small"
               onClick={() => {
-                const key = `${lang}:${state.exampleTrack}`
+                const key = exampleKey(lang, state.exampleTrack)
                 dispatch({ type: 'RESET_EXAMPLE', key, project: buildExampleProject(state.exampleTrack, lang) })
               }}
             >

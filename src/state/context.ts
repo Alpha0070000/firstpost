@@ -46,6 +46,13 @@ export function useStore(): StoreValue {
   return value
 }
 
+/**
+ * Bump when the shipped example content changes: a new key makes stale
+ * example copies saved in localStorage fall out of use instead of hiding
+ * the new seed data.
+ */
+export const EXAMPLE_REVISION = 'r2'
+
 export function exampleKey(lang: Locale, track: TrackId): string {
-  return `${lang}:${track}`
+  return `${lang}:${track}:${EXAMPLE_REVISION}`
 }

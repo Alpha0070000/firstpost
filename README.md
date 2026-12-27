@@ -8,8 +8,8 @@ for today, a 7-day launch plan, and a first content pack you can actually shoot,
 write, or publish.
 
 > Entry for **AWS Amplify Your Ideas** hackathon — category `#commercial-potential`.
-> Status: **M1.5** — the full local-first loop is live on the preview URL. No login,
-> no server, no AI API. Everything runs in your browser.
+> Status: **M2** — polished, accessible, full local-first loop live on the preview URL.
+> No login, no server, no AI API. Everything runs in your browser.
 
 ## What works today
 
@@ -21,6 +21,8 @@ write, or publish.
 - **7-day plan** — one 30–60 minute task a day with “done when” checks, three
   gates, a **Today** card that points at your next step, check-off progress saved
   in your browser, and the saved items that fit today’s step.
+- **10-post runway** — after the seven days, a ten-row tracker: write a working
+  title, mark each post published, and keep going until ten are out before judging the format.
 - **Saved shelf** — paste the tutorials you saved (one per line: `title | note | link`).
   Deterministic keyword rules sort every item into a lane and a plan day, turn it
   into one next action, count “turned into actions” vs “still waiting”, and show
@@ -50,12 +52,16 @@ write, or publish.
   seeded shelf items, two or three logged posts, complete packs, and one-click
   reset. All synthetic samples; no real person’s data is used.
 - **Bilingual UI** — English-first with a full 中文 switch. Project backup as JSON.
+- **Accessibility** — skip link, landmark + heading structure, labelled controls,
+  visible focus, per-page titles and language attributes, `aria-live` for copy and
+  form feedback, a table-equivalent history for the chart, and WCAG AA contrast on
+  every token pair in both light and dark themes.
 
 ### Deliberately not here yet
 
 Cloud sync / optional accounts (only after the static version is live on
-production and the user approves the resource), share links, the 10-post runway,
-`.ics` export, more track variants. No automatic publishing, no platform scraping,
+production and the user approves the resource), share links, `.ics` export, more
+track variants. No automatic publishing, no platform scraping,
 no income promises and no large-language-model calls.
 
 ## Stack
@@ -73,7 +79,7 @@ npm install
 npm run dev        # local dev server
 npm run lint       # oxlint
 npm run typecheck  # tsc -b
-npm test           # vitest run (88 tests)
+npm test           # vitest run (91 tests)
 npm run build      # type-check + production build
 ```
 

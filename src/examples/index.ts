@@ -169,6 +169,12 @@ function makeProject(trackId: TrackId, locale: Locale, seed: ExampleSeed): Proje
       metrics: item.metrics,
       nextVariable: item.nextVariable,
     })),
+    runway: Array.from({ length: 10 }, (_, i) => {
+      const review = REVIEW_SEEDS[locale][trackId][i]
+      return review
+        ? { index: i + 1, title: review.label, status: 'published' as const }
+        : { index: i + 1, title: '', status: 'planned' as const }
+    }),
     isExample: true,
   }
 }

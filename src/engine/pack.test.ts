@@ -96,6 +96,10 @@ describe('projects', () => {
     expect(project.positioning).toBe(TRACK_META.editing.en.positioningStarter)
     expect(project.checks).toEqual({})
     expect(project.pack.lines).toHaveLength(6)
+    expect(project.shelf).toEqual([])
+    expect(project.reviews).toEqual([])
+    expect(project.runway).toHaveLength(10)
+    expect(project.runway.every((item) => item.status === 'planned' && item.title === '')).toBe(true)
     expect(project.isExample).toBeUndefined()
   })
 
@@ -114,5 +118,37 @@ describe('projects', () => {
     expect(cleaned?.pack.titles).toEqual(example.pack.titles)
     expect(cleaned?.checks.evil).toBeUndefined()
     expect(cleaned?.isExample).toBeUndefined()
+    expect(cleaned?.shelf).toHaveLength(example.shelf.length)
+    expect(cleaned?.reviews).toHaveLength(example.reviews.length)
+    expect(cleaned?.runway).toHaveLength(10)
+    expect(cleaned?.runway.filter((item) => item.status === 'published')).toHaveLength(3)
+  })
+
+  it('fills shelf, reviews and runway with safe defaults for projects saved before they existed', () => {
+    const old = JSON.parse(JSON.stringify(buildExampleProject('editing', 'en'))) as Record<string, unknown>
+    delete old.shelf
+    delete old.reviews
+    delete old.runway
+    const cleaned = sanitizeImportedProject(old, 'en')
+    expect(cleaned).not.toBeNull()
+    expect(cleaned?.shelf).toEqual([])
+    expect(cleaned?.reviews).toEqual([])
+    expect(cleaned?.runway).toHaveLength(10)
+    expect(cleaned?.runway.every((item) => item.status === 'planned')).toBe(true)
+  })
+
+  it('keeps a valid runway on import and ignores invalid entries', () => {
+    const example = buildExampleProject('editing', 'en')
+    const raw = JSON.parse(JSON.stringify(example)) as Record<string, unknown>
+    raw.runway = [
+      { index: 1, title: 'My first post', status: 'published' },
+      { index: 2, title: 'Second', status: 'weird' },
+      { index: 99, title: 'Out of range', status: 'published' },
+    ]
+    const cleaned = sanitizeImportedProject(raw, 'en')
+    expect(cleaned?.runway).toHaveLength(10)
+    expect(cleaned?.runway[0]).toEqual({ index: 1, title: 'My first post', status: 'published' })
+    expect(cleaned?.runway[1]).toEqual({ index: 2, title: 'Second', status: 'planned' })
+    expect(cleaned?.runway[9]).toEqual({ index: 10, title: '', status: 'planned' })
   })
 })

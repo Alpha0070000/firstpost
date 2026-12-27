@@ -43,7 +43,7 @@ export function CopyButton({ getText, label, className }: CopyButtonProps) {
 
   return (
     <button type="button" className={className ?? 'btn btn--ghost btn--small'} onClick={onClick}>
-      {copied ? ui.pack.copied : (label ?? ui.pack.copyBlock)}
+      <span aria-live="polite">{copied ? ui.pack.copied : (label ?? ui.pack.copyBlock)}</span>
     </button>
   )
 }

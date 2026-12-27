@@ -194,6 +194,7 @@ export function Shelf() {
                         {safeUrl && (
                           <a className="shelf-item__link" href={safeUrl} target="_blank" rel="noreferrer noopener">
                             {s.openLink} ↗
+                            <span className="sr-only"> {ui.about.newTab}</span>
                           </a>
                         )}
                       </div>

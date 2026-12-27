@@ -123,6 +123,15 @@ export interface ReviewEntry {
   nextVariable: VariableKey
 }
 
+export type RunwayStatus = 'planned' | 'published'
+
+export interface RunwayItem {
+  /** 1–10 */
+  index: number
+  title: string
+  status: RunwayStatus
+}
+
 export interface Project {
   id: string
   trackId: TrackId
@@ -135,6 +144,8 @@ export interface Project {
   pack: Pack
   shelf: ShelfItem[]
   reviews: ReviewEntry[]
+  /** The 10-post cold-start runway: publish ten before judging the format. */
+  runway: RunwayItem[]
   isExample?: boolean
 }
 

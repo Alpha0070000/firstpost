@@ -103,4 +103,16 @@ checklist come after; production still needs a change list and the user's explic
 
 
 
+## M2 — Polish (2026-12-28, UTC+8)
+
+Scope from the user: accessibility, English copy, full-flow click-through; 10-post runway if there is
+room; then a production change list for approval (production is **not** deployed until the user says yes).
+
+| Area | What changed | Check |
+|---|---|---|
+| 10-post runway | `RunwayItem` on `Project` (`index` 1–10, `title`, `status`); `defaultRunway()` / `runwayPublished()` in `src/engine/plan.ts`; Plan page section with ten editable working titles and “Mark published / Published ✓” toggles + counter; examples seed the posts that match their logged reviews (editing 3, the others 2). Old saves and imports get ten planned rows. | `examples.test.ts`, `pack.test.ts`; browser QA |
+| Accessibility | Skip link now moves focus to `<main tabIndex={-1}>` without touching the hash route (before, `#main` would have been parsed as a route); per-page `document.title` and `<html lang>`; contrast fix — light-mode accent `#c2451e → #b83f1b` so accent-on-accent-soft tags and the Today kicker reach 4.67:1 (all other token pairs already ≥ 4.5:1 in both themes); `aria-live="polite"` on Copy buttons; `aria-invalid` + `aria-describedby` on the review views field; `sr-only` “(opens in new tab)” on external source/shelf links; `aria-label` on the hidden JSON file input. | contrast script; DOM audit (0 unnamed controls, 0 duplicate ids, 0 nameless buttons, one `h1` per page); ego-browser skip-link + titles |
+| English copy | Independent review by Gemini (gemini-4-neon) over `ui.ts`, wizard, tracks, plans, pack starters, examples; only verified wording changes adopted (see the copy commit). | `lint`, 91 tests |
+| Full-flow click-through | ego-browser on the local production build with a clean profile: Home → Start my Day 1 → 7 answers + topic → recommendation (Editing explainers, backup WeChat articles) → plan (Day 1, 0 of 21; tick a step → 1 of 21; positioning edit saved; runway post #1 titled + marked published → 1 of 10) → shelf (paste 4 lines → 4 saved / 0 actions; toggle → 1 action) → pack (linter “1 to check” on the starter hook; brief preview) → review (empty views → inline error; 100/6/8/1/0/30% → “Saves outnumber likes…” → suggested `series`; changed to `hook`, persisted) → About (8 source links, title “How it works · FirstPost”) → reload → 1 of 21, 1 of 10, shelf 1/4, review entry all persisted → 中文 mid-session → back to English. Example mode: all four tracks load on Shelf and Review with expected counts. | Screenshots `docs/screenshots/m2-*.png` (incl. light-mode review/shelf) |
+
 <!-- M2 entries appended below -->

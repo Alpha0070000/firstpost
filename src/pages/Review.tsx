@@ -251,7 +251,15 @@ export function Review() {
           </label>
           <label className="field">
             <span className="field-label">{r.views}</span>
-            <input className="input" inputMode="numeric" value={form.views} placeholder="0" onChange={(event) => setField('views', event.target.value)} />
+            <input
+              className="input"
+              inputMode="numeric"
+              value={form.views}
+              placeholder="0"
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? 'review-error' : undefined}
+              onChange={(event) => setField('views', event.target.value)}
+            />
           </label>
           <label className="field">
             <span className="field-label">{r.likes}</span>
@@ -284,7 +292,7 @@ export function Review() {
             )}
           </div>
           {error && (
-            <p className="form-error" role="alert">
+            <p className="form-error" id="review-error" role="alert">
               {error}
             </p>
           )}

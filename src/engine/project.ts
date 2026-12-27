@@ -1,9 +1,10 @@
-import type { Answers, BackupTopic, ChecklistItem, Locale, Pack, PackLine, Project, ReviewEntry, ShelfItem, ShelfLane, TrackId, VariableKey } from './types'
+import type { Answers, BackupTopic, ChecklistItem, Locale, Pack, PackLine, Project, ReviewEntry, RunwayItem, ShelfItem, ShelfLane, TrackId, VariableKey } from './types'
 import { DEFAULT_ANSWERS, TRACK_ORDER, isVideoTrack } from './types'
 import { buildStarterPack } from './pack'
 import { TRACK_META } from '../templates/tracks'
 import { LANE_DAY, SHELF_LANES, classifySaved } from './shelf'
 import { VARIABLE_KEYS } from './review'
+import { defaultRunway } from './plan'
 
 export function newMineProject(trackId: TrackId, answers: Answers, topicNote: string, locale: Locale): Project {
   const meta = TRACK_META[trackId][locale]
@@ -20,6 +21,7 @@ export function newMineProject(trackId: TrackId, answers: Answers, topicNote: st
     pack: buildStarterPack(trackId, topicNote, locale),
     shelf: [],
     reviews: [],
+    runway: defaultRunway(),
   }
 }
 
@@ -131,6 +133,12 @@ export function sanitizeImportedProject(raw: unknown, fallbackLocale: Locale): P
         nextVariable: VARIABLE_KEYS.includes(variableRaw) ? variableRaw : 'takeaway',
       }
     })
+  const runwayRaw = (Array.isArray(raw.runway) ? raw.runway : []).filter(isRecord)
+  const runway: RunwayItem[] = defaultRunway().map((base) => {
+    const found = runwayRaw.find((item) => Number(item.index) === base.index)
+    if (!found) return base
+    return { index: base.index, title: asString(found.title).slice(0, 120), status: found.status === 'published' ? 'published' : 'planned' }
+  })
   return {
     id: asString(raw.id, `mine-${Date.now()}`),
     trackId: trackId as TrackId,
@@ -143,6 +151,7 @@ export function sanitizeImportedProject(raw: unknown, fallbackLocale: Locale): P
     pack,
     shelf,
     reviews,
+    runway,
   }
 }
 

@@ -1582,3 +1582,58 @@
     gap: 8px;
   }
 }
+
+/* ---------- 10-post runway ------------------------------------------------- */
+.runway-card {
+  margin-top: 18px;
+}
+.runway-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.runway-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.runway-num {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.runway-item--published .runway-num {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.runway-title {
+  flex: 1;
+  min-width: 0;
+}
+.runway-item .btn {
+  flex: none;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .runway-item {
+    flex-wrap: wrap;
+  }
+  .runway-title {
+    flex-basis: calc(100% - 40px);
+  }
+  .runway-item .btn {
+    margin-left: 36px;
+  }
+}

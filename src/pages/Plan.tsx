@@ -4,7 +4,7 @@ import { navigate } from '../state/router'
 import { TRACK_ORDER } from '../engine/types'
 import { TRACK_META } from '../templates/tracks'
 import { PLANS } from '../templates/plans'
-import { planProgress, stepKey } from '../engine/plan'
+import { defaultRunway, planProgress, runwayPublished, stepKey } from '../engine/plan'
 import { buildExampleProject } from '../examples'
 import { sanitizeImportedProject } from '../engine/project'
 import { itemsForDay } from '../engine/shelf'
@@ -45,6 +45,8 @@ export function Plan() {
   const currentStep = currentDay && progress.currentStepIndex >= 0 ? currentDay.steps[progress.currentStepIndex] : null
   const allDone = progress.currentDayIndex === -1
   const shelfToday = currentDay ? itemsForDay(project.shelf ?? [], currentDay.day).filter((item) => !item.done) : []
+  const runway = project.runway && project.runway.length > 0 ? project.runway : defaultRunway()
+  const publishedCount = runwayPublished(runway)
 
   const handleExport = () => {
     const data = JSON.stringify(project, null, 2)
@@ -268,6 +270,53 @@ export function Plan() {
         })}
       </ol>
 
+      <section className="pack-block runway-card" aria-labelledby="runway-title">
+        <div className="pack-block__head">
+          <h2 id="runway-title">{ui.plan.runwayTitle}</h2>
+          <span className={`tag${publishedCount >= 10 ? ' tag--done' : ''}`}>{formatTemplate(ui.plan.runwayProgress, { done: publishedCount })}</span>
+        </div>
+        <p className="hint">{ui.plan.runwayHint}</p>
+        <ol className="runway-list">
+          {runway.map((item, index) => {
+            const published = item.status === 'published'
+            return (
+              <li key={item.index} className={`runway-item${published ? ' runway-item--published' : ''}`}>
+                <span className="runway-num" aria-hidden="true">
+                  {item.index}
+                </span>
+                <input
+                  className="input input--small runway-title"
+                  aria-label={formatTemplate(ui.plan.runwayPost, { n: item.index })}
+                  placeholder={ui.plan.runwayPlaceholder}
+                  value={item.title}
+                  onChange={(event) => {
+                    const value = event.target.value
+                    apply((draft) => {
+                      if (!draft.runway || draft.runway.length === 0) draft.runway = defaultRunway()
+                      if (draft.runway[index]) draft.runway[index].title = value
+                    })
+                  }}
+                />
+                <button
+                  type="button"
+                  className={`btn btn--small ${published ? 'btn--primary' : 'btn--ghost'}`}
+                  aria-pressed={published}
+                  onClick={() => {
+                    apply((draft) => {
+                      if (!draft.runway || draft.runway.length === 0) draft.runway = defaultRunway()
+                      const entry = draft.runway[index]
+                      if (entry) entry.status = entry.status === 'published' ? 'planned' : 'published'
+                    })
+                  }}
+                >
+                  {published ? ui.plan.runwayPublished : ui.plan.runwayMark}
+                </button>
+              </li>
+            )
+          })}
+        </ol>
+      </section>
+
       <footer className="plan-foot">
         <div className="plan-foot__row">
           <button type="button" className="btn btn--ghost btn--small" onClick={handleExport}>
@@ -281,6 +330,7 @@ export function Plan() {
             type="file"
             accept="application/json,.json"
             className="sr-only"
+            aria-label={ui.plan.importJson}
             onChange={(event) => {
               const file = event.target.files?.[0]
               if (file) void handleImport(file)

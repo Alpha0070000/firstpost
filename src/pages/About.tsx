@@ -37,6 +37,7 @@ export function About() {
             <li key={source.url}>
               <a href={source.url} target="_blank" rel="noreferrer noopener">
                 {lang === 'zh' ? source.zh : source.en}
+                <span className="sr-only"> {a.newTab}</span>
               </a>
             </li>
           ))}

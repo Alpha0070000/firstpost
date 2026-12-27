@@ -40,6 +40,19 @@ describe('example projects', () => {
     }
   }
 
+  it('example runway: 10 posts, the logged ones marked published', () => {
+    const expectedPublished: Record<string, number> = { editing: 3, wechat: 2, comic: 2, persona: 2 }
+    for (const locale of locales) {
+      for (const trackId of TRACK_ORDER) {
+        const project = buildExampleProject(trackId, locale)
+        expect(project.runway).toHaveLength(10)
+        expect(project.runway.map((item) => item.index)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+        expect(project.runway.filter((item) => item.status === 'published')).toHaveLength(expectedPublished[trackId])
+        expect(project.runway.filter((item) => item.status === 'published').every((item) => item.title.length > 0)).toBe(true)
+      }
+    }
+  })
+
   it('example progress lands on Day 3 for every track', () => {
     for (const locale of locales) {
       for (const trackId of TRACK_ORDER) {

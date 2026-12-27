@@ -34,9 +34,24 @@ function Shell() {
     document.documentElement.lang = ui.htmlLang
   }, [ui.htmlLang])
 
+  useEffect(() => {
+    if (route === 'home') {
+      document.title = lang === 'zh' ? 'FirstPost — 收藏夹不是行动计划。今天就是第 1 天。' : 'FirstPost — Your saved tutorials are not a plan'
+    } else {
+      document.title = `${ui.nav[route]} · FirstPost`
+    }
+  }, [route, lang, ui])
+
   return (
     <div className="app">
-      <a className="skip-link" href="#main">
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(event) => {
+          event.preventDefault()
+          document.getElementById('main')?.focus()
+        }}
+      >
         {lang === 'zh' ? '跳到正文' : 'Skip to content'}
       </a>
       <header className="topbar">
@@ -71,7 +86,7 @@ function Shell() {
         </p>
       )}
 
-      <main id="main" className="main">
+      <main id="main" className="main" tabIndex={-1}>
         {route === 'home' && <Home />}
         {route === 'wizard' && <Wizard />}
         {route === 'plan' && <Plan />}

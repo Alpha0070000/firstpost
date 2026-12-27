@@ -192,7 +192,7 @@ const EDITING_EN: ExampleSeed = {
     anchor: [
       { label: 'Format', value: 'Vertical 9:16 · 45–60 seconds' },
       { label: 'Look & captions', value: 'One caption font; the hook is always typed on screen; orange accent for key numbers' },
-      { label: 'Tools', value: 'Phone + CapCut / 剪映; no extra gear' },
+      { label: 'Tools', value: 'Phone + CapCut; no extra gear' },
       { label: 'Voice', value: 'First person, one tip per video, no “hey guys”' },
     ],
     topic: {
@@ -272,7 +272,7 @@ const WECHAT_EN: ExampleSeed = {
       { label: 'Reader', value: 'A first-time manager in week one' },
       { label: 'Promise', value: 'One checklist they can use before Monday' },
       { label: 'Voice', value: 'Plain words, first person, short paragraphs' },
-      { label: 'Length & cadence', value: 'About 1,800 characters · one article per week' },
+      { label: 'Length & cadence', value: 'About 250–500 words · one article per week' },
     ],
     topic: {
       title: 'The first week as a new manager: what to do before you change anything',
@@ -285,12 +285,12 @@ const WECHAT_EN: ExampleSeed = {
       { title: 'The one-page status note your boss will thank you for', angle: 'A copyable template with three headings.' },
     ],
     titles: [
-      'Your first week as a new manager: a 5-point checklist',
+      'Your first week as a new manager: a 3-step checklist',
       'I changed nothing in my first week as a manager — it was my best decision',
       "New manager? Don't start with goals. Start with these three conversations.",
     ],
     lines: [
-      { id: 'l1', role: 'hook', heading: 'Opening: the moment', text: "On my first Monday as a manager, I opened my laptop and realised I had no idea what to do that wasn't 'tell people what to do'. My inbox had a dozen emails where I was only cc'd, my calendar had three meetings where I only needed to listen, and at lunch a newer teammate asked quietly: 'So who decides things now?' I said, 'Same as before for now,' and didn't entirely believe myself." },
+      { id: 'l1', role: 'hook', heading: 'Opening: the moment', text: "On my first Monday as a manager, I opened my laptop and realized I had no idea what to do that wasn't 'tell people what to do'. My inbox had a dozen emails where I was only cc'd, my calendar had three meetings where I only needed to listen, and at lunch a newer teammate asked quietly: 'So who decides things now?' I said, 'Same as before for now,' and didn't entirely believe myself." },
       { id: 'l2', role: 'context', heading: 'Why the first week matters', text: "Your team watches how you listen in week one more than what you say. If you rush to prove you are useful, people learn to wait and see; if you first map what is already working, they start bringing you the real problems. The first week is not for changing things — it sets the tone for every week after it." },
       { id: 'l3', role: 'point', heading: '1. Have three one-sided conversations', text: "Ask three people, twenty minutes each, no laptop. Three questions: what's going well, what's one thing in your way, and what should I not touch. There's a hidden fourth: which decisions have you already made without me? Write down their words, not your summary. The answers I heard in week one barely matched what I had imagined from the announcement email." },
       { id: 'l4', role: 'point', heading: '2. Write one page your team can read', text: "Nothing new in it: who does what, how requests reach you, what counts as urgent, and when they will hear back. Write it yourself; do not open a meeting to discuss it — a week-one meeting turns into guessing what you want. Publish it where everyone can find it, and say plainly: this is a draft, edit anything wrong. That page saved me a hundred repeated explanations." },
@@ -298,7 +298,7 @@ const WECHAT_EN: ExampleSeed = {
       { id: 'l6', role: 'turn', heading: 'The part I got wrong', text: 'I thought the first week was for making decisions. It was actually for collecting decisions: the ones the team had already made without me. By week three, when I finally started deciding, most of the problems had already been mentioned to me in that first week. The answers I missed were the ones that came back as rework.' },
       { id: 'l7', role: 'close', heading: 'One thing to do today', text: "Before the week ends, send one message to your team: 'What's one thing you wish I knew?' Just the question — no emoji, no long explanation. Then read every answer before Monday. Do not reply as you read, and do not stop at the first reply. If you say one thing afterward, say: I heard you, and I won't touch that for now." },
     ],
-    cover: { main: 'The first week as a new manager', sub: 'A short checklist for before you change anything', corner: 'Sample article · 6 min' },
+    cover: { main: 'The first week as a new manager', sub: 'A short checklist for before you change anything', corner: 'Sample article · 2 min' },
   },
   checklistDone: [true, true, true, true, true, false],
 }
@@ -316,7 +316,7 @@ const WECHAT_ZH: ExampleSeed = {
       { label: '篇幅与节奏', value: '约 1800 字 · 每周一篇' },
     ],
     topic: {
-      title: '当上管理者后的第一周：先做这五件事，再谈改变',
+      title: '当上管理者后的第一周：先做这三件事，再谈改变',
       who: '第一次带团队的新手负责人',
       why: '大多数建议一上来就讲 1:1 和定目标；其实第一周真正要做的是听，和写下一份说明。',
       angle: '用我自己第一周的经历，写成一份能直接照做的清单。',
@@ -325,7 +325,7 @@ const WECHAT_ZH: ExampleSeed = {
       { title: '第一次 1:1 为什么尴尬：你少问了那句「还有什么」', angle: '少问的一个问题，和第二次谈得更好的办法。' },
       { title: '给老板的一页纸进度说明，怎么写才被感谢', angle: '三个小标题，直接照着改。' },
     ],
-    titles: ['新管理者第一周：5 件事清单', '第一周我什么都没改，那是我做过最好的决定', '刚当上负责人？别急着定目标，先做三次对话'],
+    titles: ['新管理者第一周：3 件事清单', '第一周我什么都没改，那是我做过最好的决定', '刚当上负责人？别急着定目标，先做三次对话'],
     lines: [
       { id: 'l1', role: 'hook', heading: '开头：那个周一', text: '当上负责人的第一个周一，我打开电脑，发现除了「告诉大家该做什么」，我竟然不知道自己该干嘛。收件箱里躺着十几封只是抄送我的邮件，没有一封需要我回复；日历上排着三个会，我只需要旁听。午饭时，一个入职比我晚的同事小声问：「那我们现在到底谁说了算？」我说「先按原来的来」，说完自己心里也没底。那天下午我把任命邮件又读了一遍，里面写满了对我的期待，却没有一句告诉我：明天上午九点，我该先找谁问一句什么。后来我把那封邮件打印出来，在背面写了一行字：这一周，先只做三件事——听、写下来、再问一次。' },
       { id: 'l2', role: 'context', heading: '为什么第一周重要', text: '后来我才明白，团队不会从你说的话里判断你是什么样的人，而是从你第一周怎么听、怎么问、怎么回应里判断。你急着证明自己有用，他们就会先观望；你先弄清楚现状，他们才愿意把真问题告诉你。很多人把第一周当成新官上任的表演时间：开会、定规矩、画大饼。我后来回看，真正让团队愿意跟我说话的，恰恰是我那几天什么都没改，只是问了几个很笨的问题。第一周不是用来改变什么的，而是用来决定后面很多周怎么过的。所以如果你只记得一句话，就记这句：第一周你是在读取一个系统，而不是重装它。' },
@@ -335,7 +335,7 @@ const WECHAT_ZH: ExampleSeed = {
       { id: 'l6', role: 'turn', heading: '我搞错的地方', text: '我以为第一周是用来做决定的；其实它是用来收集决定的——那些团队早就自己做好、只是没写下来、也没告诉过你的决定。等我第三周真的开始做决定，才发现大部分问题在第一个星期就已经被团队说过一遍了。我当时听漏的那些话，后来都变成了要我返工的活。还有一个小细节：那三次对话里，没有一个人要求我立刻做什么。他们只是想知道，我是不是一个会听的人。如果今天让我重新过一遍第一周，我会把那三次对话约得更早，最好在第一个上午就开始，而不是等到周三。' },
       { id: 'l7', role: 'close', heading: '今天就做一件事', text: '不要等到「都想清楚了」才开口。周末前给团队发一条消息：「有什么事，是你希望我早点知道的？」就这一个问题，不用配表情，也不用解释原因。然后，周一之前把每一条回答读完——不要只读第一条，也不要边读边回复。读完如果只想说一句话，就说：我听到了，这件事我先不动。如果有人在回答里写了对某位同事的不满，先别急着处理，也不要转发原文。把那句话记下来，等第三周再决定要不要谈、怎么谈。第一周的你，最重要的任务不是解决问题，而是让问题敢被说出来。这一个问题，比你第一周开的任何一次会都管用。' },
     ],
-    cover: { main: '新管理者第一周', sub: '先做这五件事，再谈改变', corner: '示例文章 · 约 6 分钟' },
+    cover: { main: '新管理者第一周', sub: '先做这三件事，再谈改变', corner: '示例文章 · 约 4 分钟' },
   },
   checklistDone: [true, true, true, true, true, false],
 }
@@ -434,12 +434,12 @@ const PERSONA_EN: ExampleSeed = {
       { title: 'A clip-on fan that is quieter than my laptop', angle: 'Start with the noise complaint, end with the decibel app.' },
       { title: "The cable tray I didn't know I needed", angle: 'A 20-second before/after of the desk.' },
     ],
-    titles: ['This desk lamp replaced my ceiling light for work', "I didn't expect a lamp to fix my afternoon slump", 'One honest drawback of the viral desk lamp'],
+    titles: ['This desk lamp replaced my ceiling light for work', "I didn't expect a lamp to fix my afternoon slump", 'One honest drawback of this popular desk lamp'],
     lines: [
       { id: 'l1', role: 'hook', text: "I'm Nova, an AI presenter. This lamp made me stop turning on the ceiling light.", shotSize: 'Close-up', visual: 'Nova at a desk by a window, lamp in hand', subtitle: 'AI presenter' },
       { id: 'l2', role: 'problem', text: 'My desk sat in the corner, and every afternoon call looked like a cave.', shotSize: 'Medium', visual: 'Wide shot of the dim corner desk, then the lamp switches on', subtitle: 'before' },
       { id: 'l3', role: 'point', text: 'The lamp clamps to the shelf and spreads light evenly across the desk — not into the camera.', shotSize: 'Close-up', visual: 'Lamp bar glowing over the desk; laptop camera facing forward', subtitle: 'even light' },
-      { id: 'l4', role: 'point', text: 'It has three colour temperatures, and the warmest one is easy on the eyes at night.', shotSize: 'Close-up', visual: 'A finger taps the button: warm, neutral, cool', subtitle: '3 settings' },
+      { id: 'l4', role: 'point', text: 'It has three color temperatures, and the warmest one is easy on the eyes at night.', shotSize: 'Close-up', visual: 'A finger taps the button: warm, neutral, cool', subtitle: '3 settings' },
       { id: 'l5', role: 'turn', text: 'One thing the product page buries: the clamp only fits shelves under five centimetres thick. Mine fit — check yours first.', shotSize: 'Medium', visual: 'Nova holding a ruler against the shelf edge', subtitle: '5 cm max' },
       { id: 'l6', role: 'close', text: 'I only show gadgets I actually use. Tell me what to test next — maybe a fan quieter than my laptop.', shotSize: 'Close-up', visual: 'End card: next pick', subtitle: 'next' },
     ],

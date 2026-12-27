@@ -90,7 +90,7 @@ export const STARTERS: Record<TrackId, Record<Locale, PackStarter>> = {
         'Before you touch {topic}, read this one page',
       ],
       lines: [
-        { role: 'hook', heading: 'Opening: the scene', text: 'Start with the exact moment your reader would recognise: [where you were, what went wrong, how it felt].' },
+        { role: 'hook', heading: 'Opening: the scene', text: 'Start with the exact moment your reader would recognize: [where you were, what went wrong, how it felt].' },
         { role: 'context', heading: 'Why this matters now', text: '[One paragraph on why the reader should care this week — not someday.]' },
         { role: 'point', heading: '1. [First part]', text: '[2–3 notes in your own words. One idea per part.]' },
         { role: 'point', heading: '2. [Second part]', text: '[…]' },
@@ -173,9 +173,9 @@ export const STARTERS: Record<TrackId, Record<Locale, PackStarter>> = {
   },
   persona: {
     en: {
-      defaultTopic: 'a small desk gadget',
+      defaultTopic: 'gadget',
       topic: {
-        title: 'The [product] that made me stop complaining about {topic}',
+        title: 'The {topic} that actually earned a spot on my desk',
         who: 'People with a small space and a small budget',
         why: 'A real everyday annoyance, one sourced fact, and one honest drawback.',
         angle: 'Show the before/after in 30 seconds, then the drawback nobody mentions.',

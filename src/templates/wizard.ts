@@ -48,7 +48,7 @@ export const QUESTIONS: WizardQuestion[] = [
       zh: '你愿意在镜头前露脸吗？',
     },
     hint: {
-      en: 'There is no right answer — each lane uses your face differently.',
+      en: 'No right answer — each lane handles on-camera presence differently.',
       zh: '没有标准答案——每条赛道用到脸的程度不一样。',
     },
     options: [
@@ -132,7 +132,7 @@ export const QUESTIONS: WizardQuestion[] = [
     options: [
       {
         value: 'portfolio',
-        label: { en: 'A portfolio to practise and show', zh: '练手 + 能拿出手的作品集' },
+        label: { en: 'A portfolio to practice and show', zh: '练手 + 能拿出手的作品集' },
         weights: { editing: 1, comic: 1 },
       },
       {

@@ -15,7 +15,7 @@ export const PLANS: Record<TrackId, Record<Locale, PlanDay[]>> = {
     en: [
       {
         day: 1,
-        title: 'Pick your patch and study three accounts',
+        title: 'Pick your focus and study three accounts',
         goal: 'Know exactly what you will explain, and whose structure you are learning from.',
         minutes: 40,
         steps: [
@@ -23,7 +23,7 @@ export const PLANS: Record<TrackId, Record<Locale, PlanDay[]>> = {
           'Pick 3 accounts that post 30–60s editing tips. For each, note what its first 3 seconds do and how many tips one video covers.',
           'Save one video per account as a structure reference — for structure only, never for copying.',
         ],
-        doneWhen: ['Your one-sentence positioning is saved.', 'Three accounts are listed with what their opening 3 seconds does.'],
+        doneWhen: ['Your one-sentence positioning is saved.', 'Three accounts are listed with notes on what their first 3 seconds do.'],
         gate: 'Gate 1 — positioning is clear before you write any script.',
       },
       {
@@ -94,7 +94,7 @@ export const PLANS: Record<TrackId, Record<Locale, PlanDay[]>> = {
         minutes: 30,
         steps: [
           'At 24 hours, note 6 numbers: views, likes, saves, comments, follows, average completion (if shown).',
-          'Compare with your own first post, not with anyone else’s.',
+          'Treat this as your baseline — compare future posts against your own, not anyone else’s.',
           'Write the single variable to change for post #2: hook, topic, cover or length.',
         ],
         doneWhen: ['The review is written and your next variable is chosen.'],
@@ -179,7 +179,7 @@ export const PLANS: Record<TrackId, Record<Locale, PlanDay[]>> = {
         minutes: 30,
         steps: [
           '24 小时记 6 个数：播放、点赞、收藏、评论、涨粉、平均完播（有就看）。',
-          '只和你的上一条比，不和别人比。',
+          '把这一条当作你的基线——以后只和自己的内容比，不和别人比。',
           '写下第 2 条只改的那一个变量（钩子、选题、封面或时长）。',
         ],
         doneWhen: ['复盘已写，下一个变量已选定。'],
@@ -246,7 +246,7 @@ export const PLANS: Record<TrackId, Record<Locale, PlanDay[]>> = {
         steps: [
           'If the second paragraph is stronger than the first, cut the first.',
           'Read aloud; shorten any sentence you cannot finish in one breath.',
-          'Choose one of the three titles; put the promise in the first 20 characters.',
+          'Choose one of the three titles; put the main takeaway in the opening words.',
         ],
         doneWhen: ['One revision pass is done and a title is chosen.'],
       },
@@ -269,7 +269,7 @@ export const PLANS: Record<TrackId, Record<Locale, PlanDay[]>> = {
         minutes: 30,
         steps: [
           'At 24 hours note reads, likes, shares, saves, new followers and where readers came from.',
-          'Compare with your own first article.',
+          'Treat this as your baseline — compare future articles against your own, not anyone else’s.',
           'Pick one variable for article #2: title, opening, topic or length.',
         ],
         doneWhen: ['The review is written and your next variable is chosen.'],
@@ -339,7 +339,7 @@ export const PLANS: Record<TrackId, Record<Locale, PlanDay[]>> = {
         title: '复盘并定一个改变',
         goal: '从数字里学一件事，而不是反复刷新。',
         minutes: 30,
-        steps: ['24 小时记：阅读、点赞/在看、转发、收藏、新增关注、读者来源。', '只和你的第一篇比。', '为第 2 篇只选一个变量：标题、开头、选题或篇幅。'],
+        steps: ['24 小时记：阅读、点赞/在看、转发、收藏、新增关注、读者来源。', '把这一篇当作你的基线——以后只和自己的文章比。', '为第 2 篇只选一个变量：标题、开头、选题或篇幅。'],
         doneWhen: ['复盘已写，下一个变量已选定。'],
       },
     ],
@@ -351,7 +351,7 @@ export const PLANS: Record<TrackId, Record<Locale, PlanDay[]>> = {
         title: 'Lock the story anchor',
         goal: 'One story idea and a character that will not change between shots.',
         minutes: 40,
-        steps: ['Write a one-sentence story idea you could tell in 8–10 pictures.', 'Fill the anchor card: character traits, locked palette, one reference image.'],
+        steps: ['Write a one-sentence story idea you could tell in 5–8 pictures.', 'Fill the anchor card: character traits, locked palette, one reference image.'],
         doneWhen: ['The story sentence and anchor card are saved.'],
         gate: 'Gate 1 — anchor locked before any generation.',
       },
@@ -374,7 +374,7 @@ export const PLANS: Record<TrackId, Record<Locale, PlanDay[]>> = {
       {
         day: 4,
         title: 'Generate the images',
-        goal: '8–10 usable frames that share one look.',
+        goal: '5–8 usable frames that share one look.',
         minutes: 60,
         steps: ['Generate one image per line with the same style phrase and reference image.', 'Redo only the frames where the character drifts — keep the rest.'],
         doneWhen: ['A frame exists for every line.'],
@@ -390,7 +390,7 @@ export const PLANS: Record<TrackId, Record<Locale, PlanDay[]>> = {
       {
         day: 6,
         title: 'Assemble, label and publish',
-        goal: 'Episode 1 is live and clearly labelled.',
+        goal: 'Episode 1 is live and clearly labeled.',
         minutes: 45,
         steps: ['Put images, voice and a light music bed together; put the episode number on the cover.', 'Run the publish checklist: AI label on, original characters only.', 'Publish and pin a one-line question.'],
         doneWhen: ['Episode 1 is live with the AI label visible.'],
@@ -471,7 +471,7 @@ export const PLANS: Record<TrackId, Record<Locale, PlanDay[]>> = {
         title: 'Define the persona',
         goal: 'A persona card and a disclosure line you will use everywhere.',
         minutes: 40,
-        steps: ['Write a persona card: name, look, one-line personality, category.', 'Check the platform’s current rule on labelling AI or virtual presenters and note it in the anchor.'],
+        steps: ['Write a persona card: name, look, one-line personality, category.', 'Check the platform’s current rule on labeling AI or virtual presenters and note it in the anchor.'],
         doneWhen: ['The persona card and disclosure line are saved.'],
         gate: 'Gate 1 — persona card and disclosure line done before scripting.',
       },
@@ -485,7 +485,7 @@ export const PLANS: Record<TrackId, Record<Locale, PlanDay[]>> = {
       },
       {
         day: 3,
-        title: 'Write the 30–45s script',
+        title: 'Write the 30–60s script',
         goal: 'A short script that names the AI presenter and one honest drawback.',
         minutes: 45,
         steps: ['Use Hook → Problem → 2 facts → Turn (honest drawback) → Close.', 'Say plainly that the presenter is AI.'],
@@ -544,7 +544,7 @@ export const PLANS: Record<TrackId, Record<Locale, PlanDay[]>> = {
       },
       {
         day: 3,
-        title: '写 30–45 秒脚本',
+        title: '写 30–60 秒脚本',
         goal: '一段写明 AI 出镜、带一个诚实缺点的短脚本。',
         minutes: 45,
         steps: ['按 钩子 → 问题 → 2 条事实 → 转折（诚实缺点）→ 收束 写。', '清楚说明出镜的是 AI。'],

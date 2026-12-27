@@ -25,7 +25,7 @@ describe('buildHandoffBrief', () => {
     expect(brief).toContain('# 给 Agent 的简报 — 公众号')
     expect(brief).toContain('## 给你的规则')
     expect(brief).toContain('## 大纲与草稿')
-    expect(brief).toContain('当上管理者后的第一周：先做这五件事，再谈改变')
+    expect(brief).toContain('当上管理者后的第一周：先做这三件事，再谈改变')
     expect(brief).toContain('开头：那个周一')
     expect(brief).not.toContain('undefined')
   })

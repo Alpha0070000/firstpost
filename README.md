@@ -48,9 +48,10 @@ write, or publish.
   posts suggests the single variable to change next time; a small bar chart shows
   views per post with your own median line, and the history list doubles as the
   table view. Heuristics only — not platform-official verdicts.
-- **Finished example projects** for all four tracks, in English and 中文 — with
-  seeded shelf items, two or three logged posts, complete packs, and one-click
-  reset. All synthetic samples; no real person’s data is used.
+- **Synthetic sample projects** for all four tracks, in English and 中文 — with
+  seeded shelf items, two or three logged posts, complete packs, a runway, and
+  one-click reset. The UI labels them as synthetic samples; no real person’s data
+  is used.
 - **Bilingual UI** — English-first with a full 中文 switch. Project backup as JSON.
 - **Accessibility** — skip link, landmark + heading structure, labelled controls,
   visible focus, per-page titles and language attributes, `aria-live` for copy and

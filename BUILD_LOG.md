@@ -97,6 +97,10 @@ checklist come after; production still needs a change list and the user's explic
 - 390×844 mobile: review and shelf pages both have `scrollWidth 390 = clientWidth 390` (no horizontal overflow).
 - Screenshots: `docs/screenshots/m2-*.png`.
 
-<!-- M1.5 deploy entries appended below -->
+| 12-27 22:49 | Preview deploy (M1.5) | `aws amplifygen3 deploy` after lint/typecheck/88 tests/build passed | **DeploymentID `3lb82jtvq7`** (active) — Built 2.0s, Deployed 2.0s, succeeded in 6.6s; `answers 200 after 2s`. JS `/assets/index-BshRpqUz.js`. See `docs/evidence/amplify-deploy-preview-m15.txt` |
+| 12-27 22:50 | Live verification (preview, stored zh from M1 session) | curl 200; ego-browser on the live URL: nav `首页 / 选赛道 / 7 天计划 / 收藏架 / 第一条材料包 / 复盘 / 方法与说明`; example plan Today = 第 3 天, “已完成 6 / 21 步”, Day 5 shows **约 60 分钟**; 收藏架 “你收藏了 7 条，其中 2 条变成了行动，5 条还在等。” + gap “脚本与写作”; 复盘 shows latest diagnosis “很多人没看完就走了。选题保留，只重写前 3 秒。” and “播放中位数 250 · 低于你的中位数 44%”; pack shows 合计 45.0 秒, 文案自检 clean message, 交给你的 AI Agent block | Screenshot `docs/screenshots/m15-preview-shelf-zh.png` |
+| — | Cache-key fix | Example projects are stored per `${lang}:${track}:r2` (`EXAMPLE_REVISION` in `src/state/context.ts`). Bumping it for M1.5 means visitors whose browser still held M1 example copies (no shelf/reviews) see the new seeded examples instead of empty ones — verified live with the old preview-origin storage still present. | commit “Version example cache key (r2)…” |
+
+
 
 <!-- M2 entries appended below -->

@@ -1,0 +1,16 @@
+# 2026-12-27 22:49:58      aws amplifygen3 deploy   # M1.5 shelf/review/handoff/lint + Day 5 fix
+Deploying to App "firstpost"
+¡ú Uploading files
+OK Files uploaded in 4.3s
+
+DeploymentID 3lb82jtvq7 created in Environment preview!
+  Visit:    https://preview-toob--firstpost.amplify.app
+  Monitor:  https://ap-southeast-2.console.aws.amazon.com/amplifygen3/apps/firstpost/deployments/preview/3lb82jtvq7
+  ¡ú Queued...
+  ¡ú In progress...
+  OK Built in 2.0s
+  OK Deployed in 2.0s
+  OK Deployment succeeded! (6.6s)
+OK https://preview-toob--firstpost.amplify.app answers 200 after 2s
+The change reaches all visitors in about 5 to 10 seconds.
+EXIT=0

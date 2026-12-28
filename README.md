@@ -105,11 +105,13 @@ with the publishable key; nothing is ever embedded that bypasses RLS.
   showing the plan and the first content pack only, read-only. Sharing stays **off** until the
   owner turns it on; turning it off keeps the old link dead; turning it on again issues a fresh
   slug. Your shelf and reviews are never included in a share snapshot.
-- **Operating facts (2026-12-27):** preview backend is `READY` on branch `source-upload`
-  (deployment `1owtip2ihl`); `aws amplifygen3 db lint --env preview --level error --fail-on error`
-  returned **0 findings**; the A/B/anon isolation script `scripts/check-backend.mjs` passed
-  **17/17** checks and its test users and rows were deleted afterwards. Production has no backend
-  yet — it is created by the first approved `deploy -e production`.
+- **Operating facts (2026-12-28):** both environments run their own backend. `preview` — backend
+  READY on branch `source-upload` (deployment `8nf54idawe`); `production` — backend READY on
+  branch `production` (deployment `a5gd5zcvp5`, https://firstpost.amplify.app). On both:
+  `aws amplifygen3 db lint --env <env> --level error --fail-on error` returned **0 findings**;
+  2 migrations applied; 16 playbook rows; the A/B/anon isolation script `scripts/check-backend.mjs`
+  passed **17/17** checks and its test users and rows were deleted afterwards. Production backend
+  usage after the checks: about 0.13 BCU-hours for the month (allowance: 100).
 
 ## Pricing (early access)
 
@@ -144,11 +146,12 @@ requests per month; AWS WAF and Shield Standard included. The page states that A
 bills you on Basic — when an allowance is used up, the resource pauses until the next month
 instead of charging.
 
-In practice: one app, one backend (preview only so far), 16 playbook rows, a tiny amount of
-backend compute during tests (`MonthlyBackendCapacityUnitHours` stayed at `0.0` in the recorded
-reads), a frontend of roughly 150 kB gzipped plus the backend SDK. Expected monthly bill:
-**$0.00**. Note one free-plan behaviour: a backend unused for 7 days is paused (data kept) and
-can be woken with `aws amplifygen3 backend resume`; the static app keeps working without it.
+In practice: one app, one backend in preview and one in production (each holding 16 playbook
+rows and nothing else after verification), about 0.13 BCU-hours of backend compute for the month
+after all the checks (allowance: 100 per backend), a frontend of roughly 150 kB gzipped plus the
+backend SDK. Expected monthly bill: **$0.00**. Note one free-plan behaviour: a backend unused for
+7 days is paused (data kept); it can be woken with `aws amplifygen3 backend resume`, and the
+static app keeps working (playbooks fall back to the bundled copy) while it is paused.
 
 ## Built with the AWS Amplify skill
 
@@ -165,13 +168,14 @@ This app and its backend were created and deployed through the **`aws-amplify` s
 - **Record:** [`BUILD_LOG.md`](BUILD_LOG.md) lists every milestone, the skill reference
   consulted, the command, the deployment ID and the URLs; [`docs/evidence/`](docs/evidence) holds
   the sanitized CLI output for app creation, preview deploys (`a2w6gt0dsh` → `m88a3pg8cd` →
-  `7uhdwvoxht` → `3lb82jtvq7` → `qo3srukmzb` → `pqw73nqig7` → `1owtip2ihl`, the last one creating
-  the backend) and the production deploy `wt3xxd29ob`.
+  `7uhdwvoxht` → `3lb82jtvq7` → `qo3srukmzb` → `pqw73nqig7` → `1owtip2ihl` → `8nf54idawe`) and the
+  production deploys `wt3xxd29ob` (static launch) → `a5gd5zcvp5` (own backend + fifth lane +
+  pricing + cloud sync + share links + Five lanes).
 - **How the skill shaped the workflow:**
   - `preview` first for every change; `aws amplifygen3 deploy -e production` only after the user
     reviewed a change list and said yes explicitly. Production first went live as a static app
-    (`wt3xxd29ob`, https://firstpost.amplify.app); the backend, fifth lane and pricing await the
-    next approved production deploy.
+    (`wt3xxd29ob`), then moved to `a5gd5zcvp5` — its own backend plus the fifth lane, playbook
+    library, pricing page, cloud sync, share links and the 7-question wizard count.
   - `amplify.jsonc` carries the Vite deploy block, the top-level
     `"spa_fallback": "/index.html"` (the skill warns `local init` / `local backend add` drop it —
     it was restored after `local backend add`) and `backend.auth` (`appName: "FirstPost"`,

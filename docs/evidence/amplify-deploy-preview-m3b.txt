@@ -1,0 +1,18 @@
+# 2026-12-28 21:47:06      aws amplifygen3 deploy   # sync preview with main (Five lanes copy)
+Deploying to App "firstpost"
+¡ú Uploading files
+OK Files uploaded in 13s
+
+DeploymentID 8nf54idawe created in Environment preview!
+  Visit:    https://preview-toob--firstpost.amplify.app
+  Monitor:  https://ap-southeast-2.console.aws.amazon.com/amplifygen3/apps/firstpost/deployments/preview/8nf54idawe
+  ¡ú Queued...
+  ¡ú In progress...
+  OK Migrations applied in 8.9s (0 applied, 2 skipped)
+  OK Built in 2.3s
+  OK Deployed in 1.5s
+  OK Deployment succeeded! (14s)
+OK Backend READY on branch source-upload: no new migrations, 2 already applied; /health answers 200 after 4s
+OK https://preview-toob--firstpost.amplify.app answers 200 after 5s
+The change reaches all visitors in about 5 to 10 seconds.
+EXIT=0

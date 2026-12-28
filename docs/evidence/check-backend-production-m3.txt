@@ -1,0 +1,28 @@
+test user: check-a-1798465297164@example.com
+test user: check-b-1798465297164@example.com
+PASS  anon reads 16 playbooks  — rows=16
+PASS  anon cannot write playbooks  — code=42501
+PASS  A upserts own project  — ok
+PASS  A reads own project  — rows=1
+PASS  B cannot read A project  — rows=0
+PASS  anon cannot read projects  — code=42501
+PASS  B cannot insert a row owned by A  — code=WRITE_CONFLICT
+PASS  B cannot update A project  — rows=0
+PASS  A can upsert again (update path)  — ok
+PASS  A creates a share  — ok
+PASS  anon reads a non-revoked share by slug  — ok
+PASS  B (signed in) reads a non-revoked share  — rows=1
+PASS  anon cannot write shares  — code=42501
+PASS  B cannot modify A share  — rows=0
+PASS  A revokes the share  — ok
+PASS  anon cannot read a revoked share  — rows=0
+PASS  A still sees own revoked share  — rows=1
+cleanup: {
+  projectsDeleted: 1,
+  sharesDeleted: 1,
+  projectError: null,
+  shareError: null
+}
+delete these test users with the CLI: check-a-1798465297164@example.com check-b-1798465297164@example.com
+
+17/17 checks passed
